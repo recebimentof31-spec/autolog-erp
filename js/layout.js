@@ -106,6 +106,18 @@ Visão Geral
             </a>
 
             <a
+                href="produtividade.html"
+                class="${
+                    paginaAtiva === "produtividade"
+                        ? "active"
+                        : ""
+                }"
+            >
+                <span>▤</span>
+                Produtividade
+            </a>
+
+            <a
                 href="configuracoes.html"
                 id="menuConfiguracoes"
                 class="${

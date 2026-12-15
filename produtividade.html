@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Inteligente - Produtividade</title>
+    <link rel="stylesheet" href="css/v2.css?v=20261215-1">
+</head>
+<body class="app-v2">
+    <aside id="appSidebar" class="v2-sidebar"></aside>
+
+    <main class="v2-main produtividade-page">
+        <header class="v2-page-header produtividade-header">
+            <div>
+                <span class="v2-label">RECEBIMENTO / FILIAL 31, RECIFE</span>
+                <h1>Relatório de produtividade</h1>
+                <p id="produtividadeResumoData">Carregando relatório...</p>
+            </div>
+            <div class="produtividade-actions no-print">
+                <label class="produtividade-date-label">Data
+                    <input type="date" id="produtividadeData" class="produtividade-date">
+                </label>
+                <button class="v2-btn produtividade-btn-secondary" id="btnBaixarImagem">Baixar imagem</button>
+                <button class="v2-btn v2-btn-primary" id="btnImprimir">Imprimir / PDF</button>
+            </div>
+        </header>
+
+        <div id="produtividadeAviso" class="produtividade-alert" hidden></div>
+
+        <section id="produtividadeRelatorio">
+            <section class="produtividade-kpis">
+                <article class="v2-card produtividade-kpi produtividade-kpi-skus">
+                    <span class="produtividade-kpi-accent"></span>
+                    <small>SKUs da equipe</small><strong id="totalSkus">0</strong>
+                    <p id="destaqueSkus">Sem lançamentos</p>
+                </article>
+                <article class="v2-card produtividade-kpi produtividade-kpi-bonus">
+                    <span class="produtividade-kpi-accent"></span>
+                    <small>Bônus da equipe</small><strong id="totalBonus">0</strong>
+                    <p id="destaqueBonus">Sem lançamentos</p>
+                </article>
+                <article class="v2-card produtividade-kpi produtividade-kpi-itens">
+                    <span class="produtividade-kpi-accent"></span>
+                    <small>Itens da equipe</small><strong id="totalItens">0</strong>
+                    <p id="destaqueItens">Sem lançamentos</p>
+                </article>
+            </section>
+
+            <article class="v2-card produtividade-ranking-card">
+                <div class="produtividade-card-heading">
+                    <div><span class="v2-label">DESEMPENHO DIÁRIO</span><h2>Corrida dos SKUs</h2><p>Classificação por SKUs do dia</p></div>
+                    <span id="produtividadeContagem" class="produtividade-count">0 colaboradores</span>
+                </div>
+                <div class="produtividade-table-wrap">
+                    <table class="produtividade-table">
+                        <thead><tr><th>Posição</th><th>Colaborador</th><th class="produtividade-progress-col"></th><th>SKUs</th><th>Bônus</th><th>Itens</th><th class="no-print">Ações</th></tr></thead>
+                        <tbody id="produtividadeRanking"><tr><td colspan="7" class="produtividade-empty">Nenhum lançamento nesta data.</td></tr></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="v2-card produtividade-form-card no-print" id="produtividadeFormCard">
+            <div class="produtividade-card-heading"><div><span class="v2-label">LANÇAMENTO</span><h2>Registrar produtividade</h2><p>Informe os resultados do colaborador no dia selecionado.</p></div></div>
+            <form id="produtividadeForm" class="produtividade-form">
+                <input type="hidden" id="lancamentoId">
+                <label>Colaborador<select id="funcionarioId" required><option value="">Selecione...</option></select></label>
+                <label>SKUs<input id="campoSkus" type="number" min="0" required></label>
+                <label>Bônus<input id="campoBonus" type="number" min="0" value="0" required></label>
+                <label>Itens<input id="campoItens" type="number" min="0" value="0" required></label>
+                <button type="submit" class="v2-btn v2-btn-primary" id="btnSalvarProdutividade">Salvar lançamento</button>
+                <button type="button" class="v2-btn produtividade-btn-secondary" id="btnCancelarEdicao" hidden>Cancelar</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/layout.js?v=20261215-1"></script>
+    <script src="js/produtividade.js?v=20261215-1"></script>
+    <script>carregarLayout("produtividade");</script>
+</body>
+</html>
