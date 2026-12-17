@@ -59,7 +59,12 @@
         </section>
 
         <section id="tabValores" class="recebimento-tab-panel">
-            <div class="recebimento-toolbar no-print"><label>Data recebida<input type="date" id="valoresData"></label><button class="v2-btn v2-btn-primary" id="btnImprimirValores">Imprimir / PDF</button></div>
+            <div class="recebimento-toolbar no-print"><label>Data recebida<input type="date" id="valoresData"></label><button class="v2-btn produtividade-btn-secondary" id="btnGerarResumoTexto">Gerar texto</button><button class="v2-btn v2-btn-primary" id="btnImprimirValores">Imprimir / PDF</button></div>
+            <section id="resumoTextoCard" class="v2-card recebimento-texto-card no-print" hidden>
+                <div><span class="v2-label">RESUMO PARA ENVIO</span><h3>Fechamento do expediente</h3><p>Confira os valores e copie o texto para enviar.</p></div>
+                <textarea id="resumoTexto" rows="9" readonly></textarea>
+                <div class="recebimento-form-actions"><button class="v2-btn v2-btn-primary" id="btnCopiarResumoTexto" type="button">Copiar texto</button><button class="v2-btn produtividade-btn-secondary" id="btnFecharResumoTexto" type="button">Fechar</button></div>
+            </section>
             <section class="produtividade-kpis recebimento-kpis"><article class="v2-card produtividade-kpi produtividade-kpi-skus"><small>Compras</small><strong id="totalCompras">R$ 0,00</strong><p id="qtdCompras">0 notas</p></article><article class="v2-card produtividade-kpi produtividade-kpi-bonus"><small>Transferências</small><strong id="totalTransferencias">R$ 0,00</strong><p id="qtdTransferencias">0 notas</p></article><article class="v2-card produtividade-kpi produtividade-kpi-itens"><small>Total recebido</small><strong id="totalRecebido">R$ 0,00</strong><p id="qtdNotasRecebidas">0 notas</p></article></section>
             <article class="v2-card recebimento-report"><div class="recebimento-report-heading"><div><span class="v2-label">VALORES</span><h2 id="valoresTitulo">Recebimento diário</h2></div></div><div class="produtividade-table-wrap"><table class="produtividade-table recebimento-table"><thead><tr><th>NF</th><th>Fornecedor</th><th>Origem</th><th>Volumes</th><th>Valor</th><th class="no-print">Ações</th></tr></thead><tbody id="valoresTabela"></tbody></table></div></article>
         </section>
@@ -69,6 +74,6 @@
             <article class="v2-card recebimento-report"><div class="recebimento-report-heading"><div><span class="v2-label">ACOMPANHAMENTO</span><h2>Posição das notas fiscais</h2></div><span id="posicaoContagem" class="produtividade-count">0 notas</span></div><div class="produtividade-table-wrap"><table class="produtividade-table recebimento-table"><thead><tr><th>NF</th><th>Fornecedor</th><th>Vencimento</th><th>Status</th><th>Posição/observação</th><th class="no-print">Ações</th></tr></thead><tbody id="posicoesTabela"></tbody></table></div></article>
         </section>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase.js"></script><script src="js/layout.js?v=20261217-2"></script><script src="js/recebimento.js?v=20261217-3"></script><script>carregarLayout("recebimento");</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase.js"></script><script src="js/layout.js?v=20261217-2"></script><script src="js/recebimento.js?v=20261217-5"></script><script>carregarLayout("recebimento");</script>
 </body>
 </html>

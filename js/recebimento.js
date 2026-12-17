@@ -14,6 +14,9 @@ async function iniciarRecebimento() {
   el("valoresData").addEventListener("change", renderValores); el("posicaoBusca").addEventListener("input", renderPosicoes); el("posicaoStatus").addEventListener("change", renderPosicoes);
   el("btnAgendaAmanha").addEventListener("click", () => { const d = new Date(); d.setDate(d.getDate() + 1); el("agendaData").value = d.toISOString().slice(0,10); renderAgenda(); });
   el("btnImprimirAgenda").addEventListener("click", () => imprimir("agenda")); el("btnImprimirValores").addEventListener("click", () => imprimir("valores")); el("btnImprimirPosicoes").addEventListener("click", () => imprimir("posicoes"));
+  el("btnGerarResumoTexto").addEventListener("click", gerarResumoTexto);
+  el("btnCopiarResumoTexto").addEventListener("click", copiarResumoTexto);
+  el("btnFecharResumoTexto").addEventListener("click", () => { el("resumoTextoCard").hidden = true; });
   await carregarPermissao(); await carregarNotas();
 }
 async function carregarPermissao() {
@@ -51,6 +54,28 @@ function preencherForm(n) { el("notaId").value=n.id||""; el("notaDataPrevista").
 async function salvarNota(e) { e.preventDefault(); if (!rec.podeEditar) return; const id=el("notaId").value; const v=(id) => el(id).value || null; const nota={data_prevista:v("notaDataPrevista"),data_recebimento:v("notaDataRecebimento"),nf:v("notaNumero"),fornecedor:v("notaFornecedor"),transportadora:v("notaTransportadora"),volumes:v("notaVolumes"),origem:v("notaOrigem"),filial_origem:v("notaFilialOrigem"),valor:v("notaValor") === null ? null : Number(el("notaValor").value),status:v("notaStatus"),vencimento:v("notaVencimento"),conhecimento:v("notaConhecimento"),posicao:v("notaPosicao"),observacoes:v("notaObservacoes"),updated_at:new Date().toISOString()}; const q=id?supabaseClient.from("recebimentos_operacionais").update(nota).eq("id",id):supabaseClient.from("recebimentos_operacionais").insert(nota); const {error}=await q; if(error)return aviso(error.message,true); fecharForm(); await carregarNotas(); aviso("Nota salva com sucesso."); }
 async function excluirNota(id) { if(!rec.admin||!confirm("Deseja excluir esta nota?"))return; const {error}=await supabaseClient.from("recebimentos_operacionais").delete().eq("id",id); if(error)return aviso(error.message,true); await carregarNotas(); }
 function fecharForm(){el("recebimentoFormCard").hidden=true;el("recebimentoForm").reset();}
+function gerarResumoTexto() {
+  const dia = el("valoresData").value;
+  const linhas = rec.notas.filter((n) => n.data_recebimento === dia && n.valor !== null && n.valor !== "" && Number(n.valor) >= 0);
+  const totalTransferencias = linhas.filter((n) => n.origem === "Transferência").reduce((soma, n) => soma + Number(n.valor || 0), 0);
+  const totalCompras = linhas.filter((n) => n.origem === "Compra").reduce((soma, n) => soma + Number(n.valor || 0), 0);
+  const totalGeral = totalTransferencias + totalCompras;
+  const valorTexto = (valor) => moeda(valor).replace(/\u00a0/g, " ");
+  el("resumoTexto").value = `Boa tarde,\n\nSegue a soma dos valores das mercadorias recebidas hoje, data: ${dataBR(dia)}\n\nTransferências: ${valorTexto(totalTransferencias)}\nCompras: ${valorTexto(totalCompras)}\nTotal: ${valorTexto(totalGeral)}`;
+  el("resumoTextoCard").hidden = false;
+  el("resumoTextoCard").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function copiarResumoTexto() {
+  const campo = el("resumoTexto");
+  try {
+    await navigator.clipboard.writeText(campo.value);
+  } catch (_) {
+    campo.focus();
+    campo.select();
+    document.execCommand("copy");
+  }
+  aviso("Resumo copiado. Agora é só colar na mensagem.");
+}
 function imprimir(tipo) {
   const area = document.createElement("div");
   let titulo = "Relatório de recebimento";
@@ -95,9 +120,10 @@ function imprimir(tipo) {
   const documento = iframe.contentDocument;
   documento.open();
   documento.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${seguro(titulo)}</title><style>
-    @page{size:A4 ${orientacao};margin:12mm}
+    @page{size:A4 ${orientacao};margin:0}
     *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:#fff!important;color:#13233b!important;font-family:Arial,sans-serif;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    html,body{margin:0;background:#fff!important;color:#13233b!important;font-family:Arial,sans-serif;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{padding:12mm}
     .recebimento-report{padding:0;background:#fff!important;border:0!important}
     .recebimento-print-header{display:flex!important;align-items:center;gap:18px;padding-bottom:12px;margin-bottom:18px;border-bottom:3px solid #f57621}
     .recebimento-print-header img{width:145px;height:auto;object-fit:contain}
