@@ -29,7 +29,7 @@ async function carregarPermissao() {
   const { data: s } = await supabaseClient.auth.getSession(); const uid = s?.session?.user?.id; if (!uid) return;
   const { data } = await supabaseClient.from("perfis_usuario").select("papel").eq("auth_user_id", uid).maybeSingle();
   rec.papel = String(data?.papel || "").trim().toLowerCase(); rec.admin = ["admin","administrador"].includes(rec.papel); rec.podeEditar = rec.admin || ["apoio","agendamento"].includes(rec.papel);
-  el("btnNovaNota").hidden = !rec.podeEditar || rec.aba === "posicoes";
+  atualizarBotaoNovaNota();
   el("btnImportarPosicoes").hidden = !rec.podeEditar;
   el("btnNovaPosicao").hidden = !rec.podeEditar;
 }
@@ -48,7 +48,13 @@ async function carregarPosicoes() {
   rec.posicoes = data || [];
   renderPosicoes();
 }
-function abrirAba(aba) { rec.aba = aba; document.querySelectorAll(".recebimento-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === aba)); document.querySelectorAll(".recebimento-tab-panel").forEach((p) => p.classList.remove("active")); el(`tab${aba[0].toUpperCase()+aba.slice(1)}`).classList.add("active"); el("btnNovaNota").hidden = !rec.podeEditar || aba === "posicoes"; }
+function abrirAba(aba) { rec.aba = aba; document.querySelectorAll(".recebimento-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === aba)); document.querySelectorAll(".recebimento-tab-panel").forEach((p) => p.classList.remove("active")); el(`tab${aba[0].toUpperCase()+aba.slice(1)}`).classList.add("active"); atualizarBotaoNovaNota(); }
+function atualizarBotaoNovaNota() {
+  const botao = el("btnNovaNota");
+  const mostrar = rec.podeEditar && rec.aba !== "posicoes";
+  botao.hidden = !mostrar;
+  botao.style.display = mostrar ? "" : "none";
+}
 function renderTudo() { renderAgenda(); renderValores(); renderPosicoes(); }
 function renderAgenda() {
   const dia = el("agendaData").value, status = el("agendaStatus").value; const linhas = rec.notas.filter((n) => n.data_prevista === dia && (!status || n.status === status));
