@@ -393,10 +393,29 @@ function configurarSliders() {
                 return;
             }
 
-            slider.addEventListener(
-                "input",
-                atualizarNota
+            const grupo = document.querySelector(
+                `.avaliacao-niveis[data-criterio="${id}"]`
             );
+
+            if (!grupo) {
+                return;
+            }
+
+            grupo.querySelectorAll("button[data-valor]").forEach(botao => {
+
+                botao.addEventListener("click", () => {
+
+                    slider.value = botao.dataset.valor;
+
+                    grupo.querySelectorAll("button").forEach(item =>
+                        item.classList.toggle("ativo", item === botao)
+                    );
+
+                    atualizarNota();
+
+                });
+
+            });
 
         }
     );
@@ -566,6 +585,28 @@ function definirValorSlider(
         Number(
             valor || 0
         );
+
+    const grupo = document.querySelector(
+        `.avaliacao-niveis[data-criterio="${id}"]`
+    );
+
+    if (grupo) {
+
+        const botoes = [...grupo.querySelectorAll("button[data-valor]")];
+        const valorAtual = Number(elemento.value || 0);
+        const maisProximo = botoes.reduce((melhor, botao) => {
+            if (!melhor) return botao;
+            return Math.abs(Number(botao.dataset.valor) - valorAtual)
+                < Math.abs(Number(melhor.dataset.valor) - valorAtual)
+                ? botao
+                : melhor;
+        }, null);
+
+        botoes.forEach(botao =>
+            botao.classList.toggle("ativo", botao === maisProximo)
+        );
+
+    }
 }
 
 
@@ -1201,7 +1242,18 @@ function resetarSlidersPadrao() {
 
 
             slider.value =
-                slider.max;
+                slider.dataset.maximo || 0;
+
+            const grupo = document.querySelector(
+                `.avaliacao-niveis[data-criterio="${id}"]`
+            );
+
+            if (grupo) {
+                const botoes = [...grupo.querySelectorAll("button[data-valor]")];
+                botoes.forEach((botao, indice) =>
+                    botao.classList.toggle("ativo", indice === botoes.length - 1)
+                );
+            }
 
         }
     );

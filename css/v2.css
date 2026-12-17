@@ -5622,6 +5622,37 @@ body[data-admin="true"] .fechamento-btn-reabrir {
 
 /* RECEBIMENTO OPERACIONAL */
 #btnNovaNota[hidden]{display:none!important}
+
+/* Avaliação por níveis */
+.avaliacao-nivel-area{align-items:center;gap:12px}
+.avaliacao-niveis{display:grid;grid-template-columns:repeat(5,minmax(105px,1fr));gap:8px;width:100%}
+.avaliacao-niveis button{min-height:42px;padding:8px 10px;border:1px solid #303846;border-radius:9px;background:#11161d;color:#aeb8c8;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:.18s ease}
+.avaliacao-niveis button:hover{border-color:#ff7a24;color:#fff}
+.avaliacao-niveis button.ativo{border-color:#ff7a24;background:rgba(255,122,36,.16);color:#ff8a3d;box-shadow:0 0 0 1px rgba(255,122,36,.12)}
+.avaliacao-nivel-area .avaliacao-valor{flex:0 0 48px;text-align:center}
+
+/* Feedback da equipe */
+.feedback-page [hidden]{display:none!important}
+.feedback-page{max-width:1500px}
+.feedback-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.feedback-form-card,.feedback-info-card,.feedback-list-card{padding:26px}
+.feedback-form{display:grid;gap:18px;margin-top:20px}
+.feedback-form label{display:grid;gap:8px;color:#9facbf;font-size:12px;font-weight:800;text-transform:uppercase}
+.feedback-form select,.feedback-form textarea{width:100%;border:1px solid #303846;border-radius:10px;background:#0c1117;color:#eef3f8;padding:13px 14px;font:inherit;text-transform:none}
+.feedback-form textarea{min-height:115px;resize:vertical}
+.feedback-anonimo{display:flex!important;grid-template-columns:none!important;align-items:center;gap:10px!important;text-transform:none!important;font-size:14px!important}
+.feedback-anonimo input{width:18px;height:18px;accent-color:#ff7a24}
+.feedback-info-card ul{padding-left:20px;color:#aab5c6;line-height:1.7}
+.feedback-alert{margin:16px 0;padding:13px 15px;border:1px solid #235d43;border-radius:9px;background:#10251c;color:#9ce0bd}
+.feedback-alert.erro{border-color:#743b3b;background:#2a1515;color:#ffb4b4}
+.feedback-list{display:grid;gap:14px;margin-top:20px}
+.feedback-item{padding:18px;border:1px solid #29313d;border-radius:12px;background:#0d1218}
+.feedback-item-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:#95a3b7;font-size:12px}
+.feedback-item h3{margin:0 0 8px;font-size:16px;color:#fff}
+.feedback-item p{margin:6px 0;color:#c5cedb;white-space:pre-wrap;line-height:1.55}
+.feedback-empty{padding:34px;text-align:center;color:#8190a5}
+@media(max-width:1050px){.avaliacao-niveis{grid-template-columns:repeat(2,minmax(120px,1fr))}.feedback-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.avaliacao-niveis{grid-template-columns:1fr}.avaliacao-nivel-area{align-items:stretch}.feedback-form-card,.feedback-info-card,.feedback-list-card{padding:18px}}
 .recebimento-page{max-width:1680px}.recebimento-tabs{display:flex;gap:6px;margin-bottom:20px;padding:5px;border:1px solid #252d38;border-radius:11px;background:#0e1319;width:max-content}.recebimento-tabs button{padding:11px 18px;border:0;border-radius:8px;color:#9fb0c5;background:transparent;font:inherit;font-weight:800;cursor:pointer}.recebimento-tabs button.active{color:#090b0e;background:#ff791f}.recebimento-tab-panel{display:none}.recebimento-tab-panel.active{display:block}.recebimento-toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:17px}.recebimento-toolbar label,.recebimento-form label{display:grid;gap:7px;color:#94a3b8;font-size:11px;font-weight:800;text-transform:uppercase}.recebimento-toolbar input,.recebimento-toolbar select,.recebimento-form input,.recebimento-form select,.recebimento-form textarea{min-height:42px;padding:9px 12px;border:1px solid #29313d;border-radius:9px;color:#f8fafc;background:#0b0f14;font:inherit;color-scheme:dark}.recebimento-form-card,.recebimento-report{padding:24px;margin-bottom:22px}.recebimento-form{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:13px}.recebimento-field-wide{grid-column:span 2}.recebimento-form-actions{display:flex;gap:10px;align-items:center}.recebimento-report-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.recebimento-report-heading h2{margin:4px 0}.recebimento-summary{display:flex;gap:10px}.recebimento-summary span{padding:9px 13px;border:1px solid #29313d;border-radius:8px;color:#9fb0c5}.recebimento-summary b{color:#fff}.recebimento-status{display:inline-block;padding:4px 8px;border-radius:12px;color:#b9d9ff;background:rgba(64,139,255,.14);font-weight:800}.recebimento-link{border:0;background:none;color:#ff8b3d;font-weight:800;cursor:pointer}.recebimento-link.danger{color:#fb7185}.recebimento-money{font-weight:900;color:#62dfc4}.recebimento-print-header{display:none}.recebimento-print-notes{display:none}.recebimento-kpis .produtividade-kpi strong{font-size:28px}.recebimento-table td{vertical-align:middle}
 .recebimento-texto-card{display:block;padding:22px;margin-bottom:20px}.recebimento-texto-card[hidden]{display:none}.recebimento-texto-card h3{margin:5px 0}.recebimento-texto-card p{margin:0 0 16px;color:#94a3b8}.recebimento-texto-card textarea{display:block;width:100%;max-width:820px;min-height:210px;padding:15px;border:1px solid #29313d;border-radius:9px;color:#f8fafc;background:#0b0f14;font:inherit;font-size:15px;line-height:1.65;resize:vertical;white-space:pre-wrap}.recebimento-texto-card .recebimento-form-actions{margin-top:12px}
 .recebimento-importacao{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;margin-bottom:18px;border:1px solid #252d38;border-radius:11px;background:#10151b}.recebimento-importacao h2{margin:5px 0}.recebimento-importacao p{margin:0;color:#94a3b8}.recebimento-importacao-acoes{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.recebimento-toolbar input[type="search"]{min-width:300px}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Inteligente - Feedbacks</title>
+    <link rel="stylesheet" href="css/v2.css?v=20261217-11">
+</head>
+<body class="app-v2">
+    <aside id="appSidebar" class="v2-sidebar"></aside>
+
+    <main class="v2-main feedback-page">
+        <header class="v2-page-header">
+            <div>
+                <span class="v2-label">DESENVOLVIMENTO DA LIDERANÇA</span>
+                <h1>Feedbacks</h1>
+                <p id="feedbackSubtitulo">Um espaço opcional para contribuir com a melhoria da liderança.</p>
+            </div>
+        </header>
+
+        <div id="feedbackAviso" class="feedback-alert" hidden></div>
+
+        <section id="areaEnviarFeedback" class="feedback-grid">
+            <article class="v2-card feedback-form-card">
+                <span class="v2-label">SUA PERCEPÇÃO</span>
+                <h2>Enviar feedback para Derick</h2>
+                <p>O envio é opcional e limitado a um feedback por mês. Seja direto e descreva uma situação concreta.</p>
+
+                <form id="feedbackForm" class="feedback-form">
+                    <label>Assunto
+                        <select id="feedbackCategoria" required>
+                            <option value="">Selecione...</option>
+                            <option>Comunicação e clareza</option>
+                            <option>Organização e planejamento</option>
+                            <option>Apoio e liderança</option>
+                            <option>Reconhecimento e orientação</option>
+                            <option>Ambiente e respeito</option>
+                            <option>Outro</option>
+                        </select>
+                    </label>
+
+                    <label>O que está funcionando bem?
+                        <textarea id="feedbackPositivo" maxlength="1500" placeholder="Opcional"></textarea>
+                    </label>
+
+                    <label>O que precisa melhorar?
+                        <textarea id="feedbackMelhoria" maxlength="1500" placeholder="Descreva de forma objetiva" required></textarea>
+                    </label>
+
+                    <label>Qual é a sua sugestão?
+                        <textarea id="feedbackSugestao" maxlength="1500" placeholder="Como essa situação poderia ser melhorada?" required></textarea>
+                    </label>
+
+                    <label class="feedback-anonimo">
+                        <input type="checkbox" id="feedbackAnonimo" checked>
+                        Enviar sem registrar meu nome
+                    </label>
+
+                    <button type="submit" class="v2-btn v2-btn-primary" id="btnEnviarFeedback">Enviar feedback</button>
+                </form>
+            </article>
+
+            <aside class="v2-card feedback-info-card">
+                <span class="v2-label">COMO ESCREVER</span>
+                <h2>Feedback útil</h2>
+                <ul>
+                    <li>Fale sobre atitudes e situações, não sobre a pessoa.</li>
+                    <li>Explique o impacto que isso causa no trabalho.</li>
+                    <li>Inclua uma sugestão possível de melhoria.</li>
+                    <li>Evite ofensas, ironias ou acusações sem contexto.</li>
+                </ul>
+                <p><strong>Importante:</strong> no envio anônimo, o nome e o perfil do autor não são gravados. Ainda assim, detalhes do texto ou o momento do envio podem permitir deduções.</p>
+            </aside>
+        </section>
+
+        <section id="areaFeedbacksRecebidos" class="v2-card feedback-list-card" hidden>
+            <div class="produtividade-card-heading">
+                <div>
+                    <span class="v2-label">VISÃO DO ADMINISTRADOR</span>
+                    <h2>Feedbacks recebidos</h2>
+                    <p>Relatos enviados pela equipe para apoiar seu desenvolvimento como líder.</p>
+                </div>
+                <span id="feedbackContagem" class="produtividade-count">0 feedbacks</span>
+            </div>
+            <div id="feedbackLista" class="feedback-list"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/layout.js?v=20261217-11"></script>
+    <script src="js/feedbacks.js?v=20261217-11"></script>
+    <script>carregarLayout("feedbacks");</script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 
     <title>Gestão de Desempenho - Avaliações</title>
 
-    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/v2.css?v=20261217-11">
 </head>
 
 
@@ -142,7 +142,7 @@
                         </h2>
 
                         <p>
-                            Ajuste a pontuação de cada critério utilizando os controles abaixo.
+                            Escolha o nível que melhor representa o desempenho observado na semana.
                         </p>
 
                     </div>
@@ -171,17 +171,15 @@
                     </div>
 
 
-                    <div class="avaliacao-slider-area">
-
-                        <input
-                            type="range"
-                            id="qualidade"
-                            min="0"
-                            max="25"
-                            value="25"
-                            step="1"
-                            class="avaliacao-slider"
-                        >
+                    <div class="avaliacao-slider-area avaliacao-nivel-area">
+                        <input type="hidden" id="qualidade" value="25" data-maximo="25">
+                        <div class="avaliacao-niveis" data-criterio="qualidade" data-maximo="25">
+                            <button type="button" data-nivel="1" data-valor="6">Crítico</button>
+                            <button type="button" data-nivel="2" data-valor="13">Precisa melhorar</button>
+                            <button type="button" data-nivel="3" data-valor="18">Adequado</button>
+                            <button type="button" data-nivel="4" data-valor="21">Muito bom</button>
+                            <button type="button" data-nivel="5" data-valor="25" class="ativo">Excelente</button>
+                        </div>
 
                         <span
                             class="avaliacao-valor"
@@ -211,17 +209,15 @@
                     </div>
 
 
-                    <div class="avaliacao-slider-area">
-
-                        <input
-                            type="range"
-                            id="produtividade"
-                            min="0"
-                            max="25"
-                            value="25"
-                            step="1"
-                            class="avaliacao-slider"
-                        >
+                    <div class="avaliacao-slider-area avaliacao-nivel-area">
+                        <input type="hidden" id="produtividade" value="25" data-maximo="25">
+                        <div class="avaliacao-niveis" data-criterio="produtividade" data-maximo="25">
+                            <button type="button" data-nivel="1" data-valor="6">Crítico</button>
+                            <button type="button" data-nivel="2" data-valor="13">Precisa melhorar</button>
+                            <button type="button" data-nivel="3" data-valor="18">Adequado</button>
+                            <button type="button" data-nivel="4" data-valor="21">Muito bom</button>
+                            <button type="button" data-nivel="5" data-valor="25" class="ativo">Excelente</button>
+                        </div>
 
                         <span
                             class="avaliacao-valor"
@@ -251,17 +247,15 @@
                     </div>
 
 
-                    <div class="avaliacao-slider-area">
-
-                        <input
-                            type="range"
-                            id="prazo"
-                            min="0"
-                            max="15"
-                            value="15"
-                            step="1"
-                            class="avaliacao-slider"
-                        >
+                    <div class="avaliacao-slider-area avaliacao-nivel-area">
+                        <input type="hidden" id="prazo" value="15" data-maximo="15">
+                        <div class="avaliacao-niveis" data-criterio="prazo" data-maximo="15">
+                            <button type="button" data-nivel="1" data-valor="4">Crítico</button>
+                            <button type="button" data-nivel="2" data-valor="8">Precisa melhorar</button>
+                            <button type="button" data-nivel="3" data-valor="11">Adequado</button>
+                            <button type="button" data-nivel="4" data-valor="13">Muito bom</button>
+                            <button type="button" data-nivel="5" data-valor="15" class="ativo">Excelente</button>
+                        </div>
 
                         <span
                             class="avaliacao-valor"
@@ -291,17 +285,15 @@
                     </div>
 
 
-                    <div class="avaliacao-slider-area">
-
-                        <input
-                            type="range"
-                            id="trabalhoEquipe"
-                            min="0"
-                            max="20"
-                            value="20"
-                            step="1"
-                            class="avaliacao-slider"
-                        >
+                    <div class="avaliacao-slider-area avaliacao-nivel-area">
+                        <input type="hidden" id="trabalhoEquipe" value="20" data-maximo="20">
+                        <div class="avaliacao-niveis" data-criterio="trabalhoEquipe" data-maximo="20">
+                            <button type="button" data-nivel="1" data-valor="5">Crítico</button>
+                            <button type="button" data-nivel="2" data-valor="10">Precisa melhorar</button>
+                            <button type="button" data-nivel="3" data-valor="14">Adequado</button>
+                            <button type="button" data-nivel="4" data-valor="17">Muito bom</button>
+                            <button type="button" data-nivel="5" data-valor="20" class="ativo">Excelente</button>
+                        </div>
 
                         <span
                             class="avaliacao-valor"
@@ -331,17 +323,15 @@
                     </div>
 
 
-                    <div class="avaliacao-slider-area">
-
-                        <input
-                            type="range"
-                            id="responsabilidade"
-                            min="0"
-                            max="15"
-                            value="15"
-                            step="1"
-                            class="avaliacao-slider"
-                        >
+                    <div class="avaliacao-slider-area avaliacao-nivel-area">
+                        <input type="hidden" id="responsabilidade" value="15" data-maximo="15">
+                        <div class="avaliacao-niveis" data-criterio="responsabilidade" data-maximo="15">
+                            <button type="button" data-nivel="1" data-valor="4">Crítico</button>
+                            <button type="button" data-nivel="2" data-valor="8">Precisa melhorar</button>
+                            <button type="button" data-nivel="3" data-valor="11">Adequado</button>
+                            <button type="button" data-nivel="4" data-valor="13">Muito bom</button>
+                            <button type="button" data-nivel="5" data-valor="15" class="ativo">Excelente</button>
+                        </div>
 
                         <span
                             class="avaliacao-valor"
@@ -448,11 +438,11 @@
 
 
     <!-- LAYOUT V2 -->
-    <script src="js/layout.js?v=20261217-2"></script>
+    <script src="js/layout.js?v=20261217-11"></script>
 
 
     <!-- AVALIAÇÕES -->
-    <script src="js/avaliacoes.js?v=20261217-10"></script>
+    <script src="js/avaliacoes.js?v=20261217-11"></script>
 
 
     <script>

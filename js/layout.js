@@ -82,6 +82,19 @@ Visão Geral
                 Avaliações
             </a>
 
+            <a
+                href="feedbacks.html"
+                id="menuFeedbacks"
+                class="${
+                    paginaAtiva === "feedbacks"
+                        ? "active"
+                        : ""
+                }"
+            >
+                <span>◈</span>
+                Feedbacks
+            </a>
+
 
             <a
                 href="ranking.html"
