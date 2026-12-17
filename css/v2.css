@@ -5610,7 +5610,7 @@ body[data-admin="true"] .fechamento-btn-reabrir {
 .produtividade-position { width:72px; color:#8eb8f5; font-size:17px; font-weight:900; }.produtividade-name { min-width:190px; font-size:16px; }.produtividade-number { font-size:18px; font-weight:900; }
 .produtividade-progress-col { width:34%; }.produtividade-track { width:100%; height:11px; overflow:hidden; border-radius:20px; background:#253146; }.produtividade-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#60a5fa,#72d9c1); }
 .produtividade-row-actions { white-space:nowrap; }.produtividade-row-actions button { margin-right:6px; border:0; color:#ff8a3d; background:none; cursor:pointer; font-weight:800; }.produtividade-empty { padding:35px!important; text-align:center; color:#8190a6; }
-.produtividade-form { display:grid; grid-template-columns:minmax(220px,2fr) repeat(3,minmax(100px,1fr)) auto auto; align-items:end; gap:12px; }
+.produtividade-form { display:grid; grid-template-columns:minmax(210px,2fr) minmax(155px,1fr) repeat(3,minmax(90px,1fr)) auto auto; align-items:end; gap:12px; }
 .produtividade-history-filters { display:grid; grid-template-columns:minmax(220px,2fr) repeat(2,minmax(150px,1fr)) auto; align-items:end; gap:12px; margin-bottom:18px; }
 .produtividade-history-filters label { display:grid; gap:7px; color:#94a3b8; font-size:11px; font-weight:800; text-transform:uppercase; }
 .produtividade-history-filters input,.produtividade-history-filters select { min-height:42px; padding:0 13px; border:1px solid #29313d; border-radius:9px; color:#f8fafc; background:#0b0f14; font:inherit; color-scheme:dark; }

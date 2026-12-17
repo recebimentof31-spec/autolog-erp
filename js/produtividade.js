@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", iniciarProdutividade);
 
 async function iniciarProdutividade() {
     $("produtividadeData").value = new Date().toISOString().slice(0, 10);
-    $("produtividadeData").addEventListener("change", carregarLancamentos);
+    $("produtividadeData").addEventListener("change", alterarDataRelatorio);
     $("produtividadeForm").addEventListener("submit", salvarLancamento);
     $("btnCancelarEdicao").addEventListener("click", limparFormulario);
     $("btnImprimir").addEventListener("click", () => window.print());
@@ -18,8 +18,14 @@ async function iniciarProdutividade() {
     $("btnLimparHistorico").addEventListener("click", limparFiltrosHistorico);
     await carregarFuncionarios();
     await selecionarUltimaDataComLancamento();
+    $("campoDataLancamento").value = $("produtividadeData").value;
     await carregarLancamentos();
     await carregarHistorico();
+}
+
+async function alterarDataRelatorio() {
+    if (!$("lancamentoId").value) $("campoDataLancamento").value = $("produtividadeData").value;
+    await carregarLancamentos();
 }
 
 async function carregarFuncionarios() {
@@ -96,17 +102,18 @@ function atualizarDestaque(elemento, linhas, campo) {
 async function salvarLancamento(evento) {
     evento.preventDefault();
     const id = $("lancamentoId").value;
-    const registro = { funcionario_id: $("funcionarioId").value, data: $("produtividadeData").value, skus: Number($("campoSkus").value), bonus: Number($("campoBonus").value), itens: Number($("campoItens").value) };
+    const registro = { funcionario_id: $("funcionarioId").value, data: $("campoDataLancamento").value, skus: Number($("campoSkus").value), bonus: Number($("campoBonus").value), itens: Number($("campoItens").value) };
     const consulta = id ? supabaseClient.from("lancamentos_produtividade").update(registro).eq("id", id) : supabaseClient.from("lancamentos_produtividade").upsert(registro, { onConflict: "funcionario_id,data" });
     const { error } = await consulta;
     if (error) return exibirAviso(`Não foi possível salvar: ${error.message}`, true);
+    $("produtividadeData").value = registro.data;
     limparFormulario(); await carregarLancamentos(); await carregarHistorico(); exibirAviso("Lançamento salvo com sucesso.");
 }
 
 async function editarLancamento(id) {
     const l = [...estadoProdutividade.lancamentos, ...estadoProdutividade.historico].find((item) => String(item.id) === String(id)); if (!l) return;
     if ($("produtividadeData").value !== l.data) { $("produtividadeData").value = l.data; await carregarLancamentos(); }
-    $("lancamentoId").value = l.id; $("funcionarioId").value = l.funcionario_id; $("campoSkus").value = l.skus; $("campoBonus").value = l.bonus; $("campoItens").value = l.itens;
+    $("lancamentoId").value = l.id; $("funcionarioId").value = l.funcionario_id; $("campoDataLancamento").value = l.data; $("campoSkus").value = l.skus; $("campoBonus").value = l.bonus; $("campoItens").value = l.itens;
     $("btnSalvarProdutividade").textContent = "Atualizar lançamento"; $("btnCancelarEdicao").hidden = false; $("produtividadeFormCard").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -128,7 +135,7 @@ function renderizarHistorico() {
 
 function limparFiltrosHistorico() { $("historicoFuncionario").value = ""; $("historicoDataInicial").value = ""; $("historicoDataFinal").value = ""; renderizarHistorico(); }
 
-function limparFormulario() { $("produtividadeForm").reset(); $("lancamentoId").value = ""; $("campoBonus").value = 0; $("campoItens").value = 0; $("btnSalvarProdutividade").textContent = "Salvar lançamento"; $("btnCancelarEdicao").hidden = true; }
+function limparFormulario() { $("produtividadeForm").reset(); $("lancamentoId").value = ""; $("campoDataLancamento").value = $("produtividadeData").value; $("campoBonus").value = 0; $("campoItens").value = 0; $("btnSalvarProdutividade").textContent = "Salvar lançamento"; $("btnCancelarEdicao").hidden = true; }
 async function baixarImagem() { const area = $("produtividadeRelatorio"); const canvas = await html2canvas(area, { backgroundColor: "#080b0f", scale: 2 }); const link = document.createElement("a"); link.download = `relatorio-produtividade-${$("produtividadeData").value}.png`; link.href = canvas.toDataURL("image/png"); link.click(); }
 function exibirAviso(texto, erro = false) { const el = $("produtividadeAviso"); el.textContent = texto; el.classList.toggle("error", erro); el.hidden = false; }
 function ocultarAviso() { $("produtividadeAviso").hidden = true; }
