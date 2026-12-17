@@ -226,8 +226,31 @@ async function carregarFuncionarios() {
             </option>
         `;
 
+        const nomesForaDaAvaliacaoSemanal = [
+            "derick bryan",
+            "arao alves",
+            "antonio carlos",
+            "naelson melo",
+            "helena carla"
+        ];
+
+        const normalizarNome = valor =>
+            String(valor || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .trim();
+
         const funcionarios =
-            data || [];
+            (data || []).filter(funcionario => {
+
+                const nome = normalizarNome(funcionario.nome);
+
+                return !nomesForaDaAvaliacaoSemanal.some(
+                    nomeBloqueado => nome.includes(nomeBloqueado)
+                );
+
+            });
 
         funcionarios.forEach(
             funcionario => {
