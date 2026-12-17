@@ -349,10 +349,7 @@ function configurarSliders() {
         "produtividade",
         "prazo",
         "qualidade",
-        "conhecimento",
-        "proatividade",
         "trabalhoEquipe",
-        "adaptabilidade",
         "responsabilidade"
     ];
 
@@ -433,24 +430,9 @@ function atualizarNota() {
             "qualidade"
         );
 
-    const conhecimento =
-        obterValorSlider(
-            "conhecimento"
-        );
-
-    const proatividade =
-        obterValorSlider(
-            "proatividade"
-        );
-
     const trabalhoEquipe =
         obterValorSlider(
             "trabalhoEquipe"
-        );
-
-    const adaptabilidade =
-        obterValorSlider(
-            "adaptabilidade"
         );
 
     const responsabilidade =
@@ -475,23 +457,8 @@ function atualizarNota() {
     );
 
     atualizarValorVisual(
-        "valorConhecimento",
-        conhecimento
-    );
-
-    atualizarValorVisual(
-        "valorProatividade",
-        proatividade
-    );
-
-    atualizarValorVisual(
         "valorTrabalhoEquipe",
         trabalhoEquipe
-    );
-
-    atualizarValorVisual(
-        "valorAdaptabilidade",
-        adaptabilidade
     );
 
     atualizarValorVisual(
@@ -507,13 +474,7 @@ function atualizarNota() {
         +
         qualidade
         +
-        conhecimento
-        +
-        proatividade
-        +
         trabalhoEquipe
-        +
-        adaptabilidade
         +
         responsabilidade;
 
@@ -1142,26 +1103,8 @@ async function carregarAvaliacaoExistente() {
 
 
         definirValorSlider(
-            "conhecimento",
-            data.conhecimento_tecnico
-        );
-
-
-        definirValorSlider(
-            "proatividade",
-            data.proatividade
-        );
-
-
-        definirValorSlider(
             "trabalhoEquipe",
             data.trabalho_equipe
-        );
-
-
-        definirValorSlider(
-            "adaptabilidade",
-            data.adaptabilidade
         );
 
 
@@ -1215,10 +1158,7 @@ function resetarSlidersPadrao() {
         "produtividade",
         "prazo",
         "qualidade",
-        "conhecimento",
-        "proatividade",
         "trabalhoEquipe",
-        "adaptabilidade",
         "responsabilidade"
     ];
 
@@ -1377,27 +1317,9 @@ async function salvarAvaliacao() {
         );
 
 
-    const conhecimento =
-        obterValorSlider(
-            "conhecimento"
-        );
-
-
-    const proatividade =
-        obterValorSlider(
-            "proatividade"
-        );
-
-
     const trabalhoEquipe =
         obterValorSlider(
             "trabalhoEquipe"
-        );
-
-
-    const adaptabilidade =
-        obterValorSlider(
-            "adaptabilidade"
         );
 
 
@@ -1414,13 +1336,7 @@ async function salvarAvaliacao() {
         +
         qualidade
         +
-        conhecimento
-        +
-        proatividade
-        +
         trabalhoEquipe
-        +
-        adaptabilidade
         +
         responsabilidade;
 
@@ -1501,16 +1417,16 @@ async function salvarAvaliacao() {
             qualidade,
 
         conhecimento_tecnico:
-            conhecimento,
+            0,
 
         proatividade:
-            proatividade,
+            0,
 
         trabalho_equipe:
             trabalhoEquipe,
 
         adaptabilidade:
-            adaptabilidade,
+            0,
 
         responsabilidade:
             responsabilidade,

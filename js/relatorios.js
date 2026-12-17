@@ -3887,13 +3887,13 @@ function atualizarCriteriosDetalhes(
                 "produtividade",
 
             nome:
-                "Produtividade",
+                "Produtividade e agilidade",
 
             elemento:
                 "detalhesCriterioProdutividade",
 
             maximo:
-                15
+                25
         },
 
 
@@ -3902,13 +3902,13 @@ function atualizarCriteriosDetalhes(
                 "prazo",
 
             nome:
-                "Prazo",
+                "Organização e limpeza",
 
             elemento:
                 "detalhesCriterioPrazo",
 
             maximo:
-                10
+                15
         },
 
 
@@ -3917,43 +3917,13 @@ function atualizarCriteriosDetalhes(
                 "qualidade",
 
             nome:
-                "Qualidade",
+                "Qualidade da conferência",
 
             elemento:
                 "detalhesCriterioQualidade",
 
             maximo:
-                15
-        },
-
-
-        {
-            campo:
-                "conhecimento_tecnico",
-
-            nome:
-                "Conhecimento técnico",
-
-            elemento:
-                "detalhesCriterioConhecimento",
-
-            maximo:
-                15
-        },
-
-
-        {
-            campo:
-                "proatividade",
-
-            nome:
-                "Proatividade",
-
-            elemento:
-                "detalhesCriterioProatividade",
-
-            maximo:
-                10
+                25
         },
 
 
@@ -3968,22 +3938,7 @@ function atualizarCriteriosDetalhes(
                 "detalhesCriterioTrabalhoEquipe",
 
             maximo:
-                15
-        },
-
-
-        {
-            campo:
-                "adaptabilidade",
-
-            nome:
-                "Adaptabilidade",
-
-            elemento:
-                "detalhesCriterioAdaptabilidade",
-
-            maximo:
-                10
+                20
         },
 
 
@@ -3992,13 +3947,13 @@ function atualizarCriteriosDetalhes(
                 "responsabilidade",
 
             nome:
-                "Responsabilidade",
+                "Responsabilidade e postura",
 
             elemento:
                 "detalhesCriterioResponsabilidade",
 
             maximo:
-                10
+                15
         }
 
     ];
@@ -4194,13 +4149,7 @@ function limparCriteriosDetalhes() {
 
         "detalhesCriterioQualidade",
 
-        "detalhesCriterioConhecimento",
-
-        "detalhesCriterioProatividade",
-
         "detalhesCriterioTrabalhoEquipe",
-
-        "detalhesCriterioAdaptabilidade",
 
         "detalhesCriterioResponsabilidade"
 
@@ -6178,58 +6127,37 @@ function atualizarDesempenhoCriterios(avaliacoes) {
 
         {
             campo: "produtividade",
-            nome: "Produtividade",
+            nome: "Produtividade e agilidade",
             elemento: "criterioProdutividade",
-            maximo: 15
+            maximo: 25
         },
 
         {
             campo: "prazo",
-            nome: "Prazo",
+            nome: "Organização e limpeza",
             elemento: "criterioPrazo",
-            maximo: 10
+            maximo: 15
         },
 
         {
             campo: "qualidade",
-            nome: "Qualidade",
+            nome: "Qualidade da conferência",
             elemento: "criterioQualidade",
-            maximo: 15
-        },
-
-        {
-            campo: "conhecimento_tecnico",
-            nome: "Conhecimento técnico",
-            elemento: "criterioConhecimentoTecnico",
-            maximo: 15
-        },
-
-        {
-            campo: "proatividade",
-            nome: "Proatividade",
-            elemento: "criterioProatividade",
-            maximo: 10
+            maximo: 25
         },
 
         {
             campo: "trabalho_equipe",
             nome: "Trabalho em equipe",
             elemento: "criterioTrabalhoEquipe",
-            maximo: 15
-        },
-
-        {
-            campo: "adaptabilidade",
-            nome: "Adaptabilidade",
-            elemento: "criterioAdaptabilidade",
-            maximo: 10
+            maximo: 20
         },
 
         {
             campo: "responsabilidade",
-            nome: "Responsabilidade",
+            nome: "Responsabilidade e postura",
             elemento: "criterioResponsabilidade",
-            maximo: 10
+            maximo: 15
         }
 
     ];
