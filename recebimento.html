@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestão Inteligente - Recebimento</title>
-    <link rel="stylesheet" href="css/v2.css?v=20261217-5">
+    <link rel="stylesheet" href="css/v2.css?v=20261217-6">
 </head>
 <body class="app-v2">
     <aside id="appSidebar" class="v2-sidebar"></aside>
@@ -22,7 +22,7 @@
         </nav>
 
         <section id="recebimentoFormCard" class="v2-card recebimento-form-card no-print" hidden>
-            <div class="produtividade-card-heading"><div><span class="v2-label">CADASTRO ÚNICO</span><h2 id="tituloFormNota">Nova nota</h2><p>A nota será aproveitada nas três áreas do módulo.</p></div></div>
+            <div class="produtividade-card-heading"><div><span class="v2-label">CADASTRO OPERACIONAL</span><h2 id="tituloFormNota">Nova nota</h2><p>A nota será aproveitada em Agendamentos e Valores recebidos.</p></div></div>
             <form id="recebimentoForm" class="recebimento-form">
                 <input type="hidden" id="notaId">
                 <label>Data prevista<input type="date" id="notaDataPrevista" required></label>
@@ -35,9 +35,7 @@
                 <label>Filial de origem<input type="text" id="notaFilialOrigem" placeholder="Ex.: Filial 26"></label>
                 <label>Valor da mercadoria<input type="number" id="notaValor" min="0" step="0.01" placeholder="0,00"></label>
                 <label>Status<select id="notaStatus" required><option>Agendada</option><option>Aguardando embarque</option><option>Em trânsito</option><option>Recebida</option><option>Integrada</option><option>Pendência</option><option>Cancelada</option></select></label>
-                <label>Vencimento<input type="date" id="notaVencimento"></label>
                 <label>Conhecimento/CT-e<input type="text" id="notaConhecimento"></label>
-                <label class="recebimento-field-wide">Posição atual<input type="text" id="notaPosicao" placeholder="Ex.: mercadoria aguardando embarque"></label>
                 <label class="recebimento-field-wide">Observações<textarea id="notaObservacoes" rows="3"></textarea></label>
                 <div class="recebimento-form-actions recebimento-field-wide"><button class="v2-btn v2-btn-primary" type="submit">Salvar nota</button><button class="v2-btn produtividade-btn-secondary" type="button" id="btnCancelarNota">Cancelar</button></div>
             </form>
@@ -70,10 +68,37 @@
         </section>
 
         <section id="tabPosicoes" class="recebimento-tab-panel">
-            <div class="recebimento-toolbar no-print"><label>Buscar NF ou fornecedor<input type="search" id="posicaoBusca" placeholder="Digite para pesquisar"></label><label>Status<select id="posicaoStatus"><option value="">Todos</option><option>Agendada</option><option>Aguardando embarque</option><option>Em trânsito</option><option>Recebida</option><option>Integrada</option><option>Pendência</option><option>Cancelada</option></select></label><button class="v2-btn v2-btn-primary" id="btnImprimirPosicoes">Imprimir / PDF</button></div>
-            <article class="v2-card recebimento-report"><div class="recebimento-report-heading"><div><span class="v2-label">ACOMPANHAMENTO</span><h2>Posição das notas fiscais</h2></div><span id="posicaoContagem" class="produtividade-count">0 notas</span></div><div class="produtividade-table-wrap"><table class="produtividade-table recebimento-table"><thead><tr><th>NF</th><th>Fornecedor</th><th>Vencimento</th><th>Status</th><th>Posição/observação</th><th class="no-print">Ações</th></tr></thead><tbody id="posicoesTabela"></tbody></table></div></article>
+            <div class="recebimento-importacao no-print">
+                <div><span class="v2-label">SOLICITAÇÃO DA MATRIZ</span><h2>Importar relação de notas</h2><p>Use a planilha enviada por e-mail. Os registros ficam separados dos agendamentos.</p></div>
+                <div class="recebimento-importacao-acoes">
+                    <input type="file" id="arquivoPosicoes" accept=".xlsx,.xls" hidden>
+                    <button class="v2-btn produtividade-btn-secondary" id="btnImportarPosicoes" type="button">Importar planilha</button>
+                    <button class="v2-btn produtividade-btn-secondary" id="btnNovaPosicao" type="button">Adicionar NF</button>
+                    <button class="v2-btn produtividade-btn-secondary" id="btnExportarPosicoes" type="button">Exportar planilha</button>
+                    <button class="v2-btn v2-btn-primary" id="btnImprimirPosicoes" type="button">Imprimir / PDF</button>
+                </div>
+            </div>
+
+            <section id="posicaoFormCard" class="v2-card recebimento-form-card no-print" hidden>
+                <div class="produtividade-card-heading"><div><span class="v2-label">POSIÇÃO SOLICITADA</span><h2 id="tituloFormPosicao">Adicionar NF</h2><p>Registre o retorno obtido com a transportadora.</p></div></div>
+                <form id="posicaoForm" class="recebimento-form">
+                    <input type="hidden" id="posicaoId">
+                    <label>NF<input type="text" id="posicaoNf" required></label>
+                    <label>Fornecedor<input type="text" id="posicaoFornecedor" required></label>
+                    <label>Transportadora<input type="text" id="posicaoTransportadora"></label>
+                    <label>Vencimento<input type="date" id="posicaoVencimento" required></label>
+                    <label>Previsão de entrega<input type="date" id="posicaoPrevisao"></label>
+                    <label>Status<select id="posicaoStatusEdicao" required><option>Pendente</option><option>Em contato</option><option>Aguardando retorno</option><option>Agendada</option><option>Em trânsito</option><option>Integrada</option><option>Não localizada</option></select></label>
+                    <label class="recebimento-field-wide">Posição atual<textarea id="posicaoAtual" rows="3" required></textarea></label>
+                    <label class="recebimento-field-wide">Observações internas<textarea id="posicaoObservacoes" rows="3"></textarea></label>
+                    <div class="recebimento-form-actions recebimento-field-wide"><button class="v2-btn v2-btn-primary" type="submit">Salvar posição</button><button class="v2-btn produtividade-btn-secondary" type="button" id="btnCancelarPosicao">Cancelar</button></div>
+                </form>
+            </section>
+
+            <div class="recebimento-toolbar no-print"><label>Buscar NF, fornecedor ou transportadora<input type="search" id="posicaoBusca" placeholder="Digite para pesquisar"></label><label>Status<select id="posicaoStatus"><option value="">Todos</option><option>Pendente</option><option>Em contato</option><option>Aguardando retorno</option><option>Agendada</option><option>Em trânsito</option><option>Integrada</option><option>Não localizada</option></select></label></div>
+            <article class="v2-card recebimento-report"><div class="recebimento-report-heading"><div><span class="v2-label">RETORNO PARA A MATRIZ</span><h2>Posição das notas fiscais</h2></div><div class="recebimento-summary"><span><b id="posicaoContagem">0</b> notas</span><span><b id="posicaoPendentes">0</b> pendentes</span><span><b id="posicaoConcluidas">0</b> concluídas</span></div></div><div class="produtividade-table-wrap"><table class="produtividade-table recebimento-table"><thead><tr><th>NF</th><th>Fornecedor</th><th>Transportadora</th><th>Vencimento</th><th>Status</th><th>Previsão</th><th>Posição</th><th>Atualização</th><th class="no-print">Ações</th></tr></thead><tbody id="posicoesTabela"></tbody></table></div></article>
         </section>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase.js"></script><script src="js/layout.js?v=20261217-2"></script><script src="js/recebimento.js?v=20261217-5"></script><script>carregarLayout("recebimento");</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="js/supabase.js"></script><script src="js/layout.js?v=20261217-2"></script><script src="js/recebimento.js?v=20261217-6"></script><script>carregarLayout("recebimento");</script>
 </body>
 </html>

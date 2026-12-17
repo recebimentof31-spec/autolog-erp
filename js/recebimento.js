@@ -1,4 +1,4 @@
-const rec = { notas: [], papel: "", podeEditar: false, admin: false, aba: "agenda" };
+const rec = { notas: [], posicoes: [], papel: "", podeEditar: false, admin: false, aba: "agenda" };
 const el = (id) => document.getElementById(id);
 const hoje = () => new Date().toISOString().slice(0, 10);
 const moeda = (v) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(v) || 0);
@@ -17,20 +17,38 @@ async function iniciarRecebimento() {
   el("btnGerarResumoTexto").addEventListener("click", gerarResumoTexto);
   el("btnCopiarResumoTexto").addEventListener("click", copiarResumoTexto);
   el("btnFecharResumoTexto").addEventListener("click", () => { el("resumoTextoCard").hidden = true; });
-  await carregarPermissao(); await carregarNotas();
+  el("btnImportarPosicoes").addEventListener("click", () => el("arquivoPosicoes").click());
+  el("arquivoPosicoes").addEventListener("change", importarPlanilhaPosicoes);
+  el("btnNovaPosicao").addEventListener("click", novaPosicao);
+  el("btnExportarPosicoes").addEventListener("click", exportarPosicoes);
+  el("btnCancelarPosicao").addEventListener("click", fecharFormPosicao);
+  el("posicaoForm").addEventListener("submit", salvarPosicao);
+  await carregarPermissao(); await carregarNotas(); await carregarPosicoes();
 }
 async function carregarPermissao() {
   const { data: s } = await supabaseClient.auth.getSession(); const uid = s?.session?.user?.id; if (!uid) return;
   const { data } = await supabaseClient.from("perfis_usuario").select("papel").eq("auth_user_id", uid).maybeSingle();
   rec.papel = String(data?.papel || "").trim().toLowerCase(); rec.admin = ["admin","administrador"].includes(rec.papel); rec.podeEditar = rec.admin || ["apoio","agendamento"].includes(rec.papel);
   el("btnNovaNota").hidden = !rec.podeEditar;
+  el("btnImportarPosicoes").hidden = !rec.podeEditar;
+  el("btnNovaPosicao").hidden = !rec.podeEditar;
 }
 async function carregarNotas() {
   const { data, error } = await supabaseClient.from("recebimentos_operacionais").select("*").order("data_prevista", { ascending: false }).order("created_at", { ascending: false });
   if (error) return aviso("Execute primeiro o arquivo supabase/recebimento_operacional.sql no SQL Editor.", true);
   rec.notas = data || []; renderTudo();
 }
-function abrirAba(aba) { rec.aba = aba; document.querySelectorAll(".recebimento-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === aba)); document.querySelectorAll(".recebimento-tab-panel").forEach((p) => p.classList.remove("active")); el(`tab${aba[0].toUpperCase()+aba.slice(1)}`).classList.add("active"); }
+async function carregarPosicoes() {
+  const { data, error } = await supabaseClient.from("posicoes_nf_matriz").select("*").order("vencimento", { ascending: true }).order("updated_at", { ascending: false });
+  if (error) {
+    rec.posicoes = [];
+    renderPosicoes();
+    return aviso("Execute o arquivo supabase/posicoes_nf_matriz.sql no SQL Editor para ativar a nova área de posições.", true);
+  }
+  rec.posicoes = data || [];
+  renderPosicoes();
+}
+function abrirAba(aba) { rec.aba = aba; document.querySelectorAll(".recebimento-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === aba)); document.querySelectorAll(".recebimento-tab-panel").forEach((p) => p.classList.remove("active")); el(`tab${aba[0].toUpperCase()+aba.slice(1)}`).classList.add("active"); el("btnNovaNota").hidden = !rec.podeEditar || aba === "posicoes"; }
 function renderTudo() { renderAgenda(); renderValores(); renderPosicoes(); }
 function renderAgenda() {
   const dia = el("agendaData").value, status = el("agendaStatus").value; const linhas = rec.notas.filter((n) => n.data_prevista === dia && (!status || n.status === status));
@@ -43,17 +61,154 @@ function renderValores() {
   el("valoresTabela").innerHTML = linhas.length ? linhas.map((n) => `<tr><td>${seguro(n.nf)}</td><td>${seguro(n.fornecedor)}</td><td>${seguro(n.origem)}</td><td>${seguro(n.volumes)}</td><td class="recebimento-money">${moeda(n.valor)}</td><td class="no-print">${acoes(n)}</td></tr>`).join("") : vazio(6,"Nenhum valor registrado nesta data.");
 }
 function renderPosicoes() {
-  const busca = normalizar(el("posicaoBusca").value), status = el("posicaoStatus").value; const linhas = rec.notas.filter((n) => (!status || n.status === status) && (!busca || normalizar(`${n.nf} ${n.fornecedor}`).includes(busca)));
-  el("posicaoContagem").textContent = `${linhas.length} notas`; el("posicoesTabela").innerHTML = linhas.length ? linhas.map((n) => `<tr><td>${seguro(n.nf)}</td><td>${seguro(n.fornecedor)}</td><td>${dataBR(n.vencimento)}</td><td><span class="recebimento-status">${seguro(n.status)}</span></td><td>${seguro(n.posicao || n.observacoes)}</td><td class="no-print">${acoes(n)}</td></tr>`).join("") : vazio(6,"Nenhuma nota encontrada.");
+  const busca = normalizar(el("posicaoBusca").value), status = el("posicaoStatus").value;
+  const linhas = rec.posicoes.filter((n) => (!status || n.status === status) && (!busca || normalizar(`${n.nf} ${n.fornecedor} ${n.transportadora} ${n.posicao}`).includes(busca)));
+  const concluidas = linhas.filter((n) => n.status === "Integrada").length;
+  el("posicaoContagem").textContent = linhas.length;
+  el("posicaoPendentes").textContent = linhas.length - concluidas;
+  el("posicaoConcluidas").textContent = concluidas;
+  el("posicoesTabela").innerHTML = linhas.length ? linhas.map((n) => `<tr><td>${seguro(n.nf)}</td><td>${seguro(n.fornecedor)}</td><td>${seguro(n.transportadora)}</td><td>${dataBR(n.vencimento)}</td><td><span class="recebimento-status">${seguro(n.status)}</span></td><td>${dataBR(n.previsao_entrega)}</td><td>${seguro(n.posicao)}</td><td>${dataHoraBR(n.updated_at)}</td><td class="no-print">${acoesPosicao(n)}</td></tr>`).join("") : vazio(9,"Nenhuma nota solicitada pela matriz.");
 }
 function acoes(n) { if (!rec.podeEditar) return ""; return `<button class="recebimento-link" onclick="editarNota('${n.id}')">Editar</button>${rec.admin ? `<button class="recebimento-link danger" onclick="excluirNota('${n.id}')">Excluir</button>` : ""}`; }
-function novoRegistro() { return { id:"", data_prevista:hoje(), data_recebimento:"", nf:"", fornecedor:"", transportadora:"", volumes:"", origem:"Compra", filial_origem:"", valor:"", status:"Agendada", vencimento:"", conhecimento:"", posicao:"", observacoes:"" }; }
+function novoRegistro() { return { id:"", data_prevista:hoje(), data_recebimento:"", nf:"", fornecedor:"", transportadora:"", volumes:"", origem:"Compra", filial_origem:"", valor:"", status:"Agendada", conhecimento:"", observacoes:"" }; }
 function novaNota() { preencherForm(novoRegistro()); el("tituloFormNota").textContent = "Nova nota"; el("recebimentoFormCard").hidden = false; el("recebimentoFormCard").scrollIntoView({behavior:"smooth"}); }
 function editarNota(id) { const n = rec.notas.find((x) => x.id === id); if (!n || !rec.podeEditar) return; preencherForm(n); el("tituloFormNota").textContent = `Editar NF ${n.nf}`; el("recebimentoFormCard").hidden = false; el("recebimentoFormCard").scrollIntoView({behavior:"smooth"}); }
-function preencherForm(n) { el("notaId").value=n.id||""; el("notaDataPrevista").value=n.data_prevista||""; el("notaDataRecebimento").value=n.data_recebimento||""; el("notaNumero").value=n.nf||""; el("notaFornecedor").value=n.fornecedor||""; el("notaTransportadora").value=n.transportadora||""; el("notaVolumes").value=n.volumes||""; el("notaOrigem").value=n.origem||"Compra"; el("notaFilialOrigem").value=n.filial_origem||""; el("notaValor").value=n.valor ?? ""; el("notaStatus").value=n.status||"Agendada"; el("notaVencimento").value=n.vencimento||""; el("notaConhecimento").value=n.conhecimento||""; el("notaPosicao").value=n.posicao||""; el("notaObservacoes").value=n.observacoes||""; }
-async function salvarNota(e) { e.preventDefault(); if (!rec.podeEditar) return; const id=el("notaId").value; const v=(id) => el(id).value || null; const nota={data_prevista:v("notaDataPrevista"),data_recebimento:v("notaDataRecebimento"),nf:v("notaNumero"),fornecedor:v("notaFornecedor"),transportadora:v("notaTransportadora"),volumes:v("notaVolumes"),origem:v("notaOrigem"),filial_origem:v("notaFilialOrigem"),valor:v("notaValor") === null ? null : Number(el("notaValor").value),status:v("notaStatus"),vencimento:v("notaVencimento"),conhecimento:v("notaConhecimento"),posicao:v("notaPosicao"),observacoes:v("notaObservacoes"),updated_at:new Date().toISOString()}; const q=id?supabaseClient.from("recebimentos_operacionais").update(nota).eq("id",id):supabaseClient.from("recebimentos_operacionais").insert(nota); const {error}=await q; if(error)return aviso(error.message,true); fecharForm(); await carregarNotas(); aviso("Nota salva com sucesso."); }
+function preencherForm(n) { el("notaId").value=n.id||""; el("notaDataPrevista").value=n.data_prevista||""; el("notaDataRecebimento").value=n.data_recebimento||""; el("notaNumero").value=n.nf||""; el("notaFornecedor").value=n.fornecedor||""; el("notaTransportadora").value=n.transportadora||""; el("notaVolumes").value=n.volumes||""; el("notaOrigem").value=n.origem||"Compra"; el("notaFilialOrigem").value=n.filial_origem||""; el("notaValor").value=n.valor ?? ""; el("notaStatus").value=n.status||"Agendada"; el("notaConhecimento").value=n.conhecimento||""; el("notaObservacoes").value=n.observacoes||""; }
+async function salvarNota(e) { e.preventDefault(); if (!rec.podeEditar) return; const id=el("notaId").value; const v=(id) => el(id).value || null; const nota={data_prevista:v("notaDataPrevista"),data_recebimento:v("notaDataRecebimento"),nf:v("notaNumero"),fornecedor:v("notaFornecedor"),transportadora:v("notaTransportadora"),volumes:v("notaVolumes"),origem:v("notaOrigem"),filial_origem:v("notaFilialOrigem"),valor:v("notaValor") === null ? null : Number(el("notaValor").value),status:v("notaStatus"),conhecimento:v("notaConhecimento"),observacoes:v("notaObservacoes"),updated_at:new Date().toISOString()}; const q=id?supabaseClient.from("recebimentos_operacionais").update(nota).eq("id",id):supabaseClient.from("recebimentos_operacionais").insert(nota); const {error}=await q; if(error)return aviso(error.message,true); fecharForm(); await carregarNotas(); aviso("Nota salva com sucesso."); }
 async function excluirNota(id) { if(!rec.admin||!confirm("Deseja excluir esta nota?"))return; const {error}=await supabaseClient.from("recebimentos_operacionais").delete().eq("id",id); if(error)return aviso(error.message,true); await carregarNotas(); }
 function fecharForm(){el("recebimentoFormCard").hidden=true;el("recebimentoForm").reset();}
+function novaPosicao() {
+  preencherFormPosicao({ id:"", nf:"", fornecedor:"", transportadora:"", vencimento:"", previsao_entrega:"", status:"Pendente", posicao:"Aguardando contato com a transportadora.", observacoes:"" });
+  el("tituloFormPosicao").textContent = "Adicionar NF";
+  el("posicaoFormCard").hidden = false;
+  el("posicaoFormCard").scrollIntoView({ behavior:"smooth", block:"center" });
+}
+function editarPosicao(id) {
+  if (!rec.podeEditar) return;
+  const item = rec.posicoes.find((n) => n.id === id);
+  if (!item) return;
+  preencherFormPosicao(item);
+  el("tituloFormPosicao").textContent = `Atualizar NF ${item.nf}`;
+  el("posicaoFormCard").hidden = false;
+  el("posicaoFormCard").scrollIntoView({ behavior:"smooth", block:"center" });
+}
+function preencherFormPosicao(item) {
+  el("posicaoId").value = item.id || "";
+  el("posicaoNf").value = item.nf || "";
+  el("posicaoFornecedor").value = item.fornecedor || "";
+  el("posicaoTransportadora").value = item.transportadora || "";
+  el("posicaoVencimento").value = item.vencimento || "";
+  el("posicaoPrevisao").value = item.previsao_entrega || "";
+  el("posicaoStatusEdicao").value = item.status || "Pendente";
+  el("posicaoAtual").value = item.posicao || "";
+  el("posicaoObservacoes").value = item.observacoes || "";
+}
+async function salvarPosicao(evento) {
+  evento.preventDefault();
+  if (!rec.podeEditar) return;
+  const id = el("posicaoId").value;
+  const valor = (campo) => el(campo).value.trim() || null;
+  const registro = {
+    nf: valor("posicaoNf"), fornecedor: valor("posicaoFornecedor"), transportadora: valor("posicaoTransportadora"),
+    vencimento: valor("posicaoVencimento"), previsao_entrega: valor("posicaoPrevisao"), status: valor("posicaoStatusEdicao"),
+    posicao: valor("posicaoAtual"), observacoes: valor("posicaoObservacoes"), updated_at: new Date().toISOString()
+  };
+  const consulta = id ? supabaseClient.from("posicoes_nf_matriz").update(registro).eq("id", id) : supabaseClient.from("posicoes_nf_matriz").insert(registro);
+  const { error } = await consulta;
+  if (error) return aviso(error.message, true);
+  fecharFormPosicao();
+  await carregarPosicoes();
+  aviso("Posição salva com sucesso.");
+}
+async function excluirPosicao(id) {
+  if (!rec.admin || !confirm("Deseja excluir esta NF da solicitação da matriz?")) return;
+  const { error } = await supabaseClient.from("posicoes_nf_matriz").delete().eq("id", id);
+  if (error) return aviso(error.message, true);
+  await carregarPosicoes();
+}
+function fecharFormPosicao() {
+  el("posicaoFormCard").hidden = true;
+  el("posicaoForm").reset();
+}
+function acoesPosicao(item) {
+  if (!rec.podeEditar) return "";
+  return `<button class="recebimento-link" onclick="editarPosicao('${item.id}')">Atualizar</button>${rec.admin ? `<button class="recebimento-link danger" onclick="excluirPosicao('${item.id}')">Excluir</button>` : ""}`;
+}
+async function importarPlanilhaPosicoes(evento) {
+  const arquivo = evento.target.files?.[0];
+  evento.target.value = "";
+  if (!arquivo || !rec.podeEditar) return;
+  if (!window.XLSX) return aviso("Não foi possível carregar o leitor de planilhas. Atualize a página e tente novamente.", true);
+  try {
+    const dados = await arquivo.arrayBuffer();
+    const pasta = XLSX.read(dados, { type:"array", cellDates:true });
+    const planilha = pasta.Sheets[pasta.SheetNames[0]];
+    const linhas = XLSX.utils.sheet_to_json(planilha, { defval:"", raw:true });
+    const registros = linhas.map((linha) => converterLinhaPosicao(linha, arquivo.name)).filter(Boolean);
+    if (!registros.length) return aviso("A planilha não contém linhas válidas com NF, fornecedor e vencimento.", true);
+    const { error } = await supabaseClient.from("posicoes_nf_matriz").upsert(registros, { onConflict:"nf,vencimento" });
+    if (error) return aviso(error.message, true);
+    await carregarPosicoes();
+    aviso(`${registros.length} notas importadas da planilha da matriz.`);
+  } catch (erro) {
+    console.error(erro);
+    aviso("Não foi possível importar a planilha. Confira se a primeira aba possui NF, Fornecedor, Vencimento e Obs.", true);
+  }
+}
+function converterLinhaPosicao(linha, nomeArquivo) {
+  const campos = {};
+  Object.entries(linha).forEach(([chave, valor]) => { campos[normalizar(chave).replace(/[^a-z0-9]/g, "")] = valor; });
+  const obter = (...nomes) => { for (const nome of nomes) if (campos[nome] !== undefined && campos[nome] !== "") return campos[nome]; return ""; };
+  const nf = String(obter("notanf", "nota", "nf", "numeronf")).trim();
+  const fornecedor = String(obter("fornecedor", "fabricante")).trim();
+  const vencimento = dataPlanilha(obter("vencimento", "datavencimento"));
+  if (!nf || !fornecedor || !vencimento) return null;
+  const posicao = String(obter("obs", "observacao", "observacoes", "posicao")).trim();
+  return {
+    nf, fornecedor, vencimento,
+    transportadora: String(obter("transportadora", "transporte")).trim() || null,
+    status: inferirStatusPosicao(posicao), posicao: posicao || "Aguardando contato com a transportadora.",
+    origem_arquivo: nomeArquivo, data_solicitacao: hoje(), updated_at: new Date().toISOString()
+  };
+}
+function dataPlanilha(valor) {
+  if (!valor) return null;
+  if (valor instanceof Date && !Number.isNaN(valor.getTime())) return valor.toISOString().slice(0,10);
+  if (typeof valor === "number") {
+    const data = new Date(Date.UTC(1899, 11, 30 + Math.floor(valor)));
+    return data.toISOString().slice(0,10);
+  }
+  const texto = String(valor).trim();
+  const br = texto.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (br) return `${br[3]}-${br[2].padStart(2,"0")}-${br[1].padStart(2,"0")}`;
+  return /^\d{4}-\d{2}-\d{2}/.test(texto) ? texto.slice(0,10) : null;
+}
+function inferirStatusPosicao(texto) {
+  const valor = normalizar(texto);
+  if (valor.includes("integrada")) return "Integrada";
+  if (valor.includes("agendada")) return "Agendada";
+  if (valor.includes("transito") || valor.includes("embarc")) return "Em trânsito";
+  if (valor.includes("nao local")) return "Não localizada";
+  return texto ? "Aguardando retorno" : "Pendente";
+}
+function posicoesFiltradas() {
+  const busca = normalizar(el("posicaoBusca").value), status = el("posicaoStatus").value;
+  return rec.posicoes.filter((n) => (!status || n.status === status) && (!busca || normalizar(`${n.nf} ${n.fornecedor} ${n.transportadora} ${n.posicao}`).includes(busca)));
+}
+function exportarPosicoes() {
+  if (!window.XLSX) return aviso("Não foi possível carregar o gerador de planilhas.", true);
+  const linhas = posicoesFiltradas();
+  if (!linhas.length) return aviso("Não há notas para exportar.", true);
+  const dados = linhas.map((n) => ({
+    "Nota NFº": n.nf, "Fornecedor": n.fornecedor, "Transportadora": n.transportadora || "", "Vencimento": dataBR(n.vencimento),
+    "Status": n.status, "Previsão de entrega": n.previsao_entrega ? dataBR(n.previsao_entrega) : "", "Posição": n.posicao || "", "Observações": n.observacoes || ""
+  }));
+  const planilha = XLSX.utils.json_to_sheet(dados);
+  planilha["!cols"] = [{wch:14},{wch:42},{wch:26},{wch:14},{wch:20},{wch:20},{wch:55},{wch:35}];
+  const pasta = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(pasta, planilha, "Posição das NFs");
+  XLSX.writeFile(pasta, `posicao-das-nfs-${hoje().split("-").reverse().join("-")}.xlsx`);
+}
 function gerarResumoTexto() {
   const dia = el("valoresData").value;
   const linhas = rec.notas.filter((n) => n.data_recebimento === dia && n.valor !== null && n.valor !== "" && Number(n.valor) >= 0);
@@ -166,4 +321,4 @@ function cabecalhoImpressao(titulo, subtitulo) {
   return `<header class="recebimento-print-header"><img src="${logo}" alt="Padre Cícero Auto Peças"><div><strong>${seguro(titulo)}</strong><span>${seguro(subtitulo)} • Filial 31 - Recife</span></div></header>`;
 }
 function aviso(t,erro=false){const a=el("recebimentoAviso");a.textContent=t;a.classList.toggle("error",erro);a.hidden=false;setTimeout(()=>a.hidden=true,5000);}
-function vazio(c,t){return `<tr><td colspan="${c}" class="produtividade-empty">${t}</td></tr>`;} function somarVolumes(a){return a.reduce((s,n)=>s+(parseInt(String(n.volumes||"").replace(/\D/g,""),10)||0),0);} function normalizar(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+function vazio(c,t){return `<tr><td colspan="${c}" class="produtividade-empty">${t}</td></tr>`;} function somarVolumes(a){return a.reduce((s,n)=>s+(parseInt(String(n.volumes||"").replace(/\D/g,""),10)||0),0);} function normalizar(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();} function dataHoraBR(v){return v?new Date(v).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"-";}
