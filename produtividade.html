@@ -72,6 +72,25 @@
                 <button type="button" class="v2-btn produtividade-btn-secondary" id="btnCancelarEdicao" hidden>Cancelar</button>
             </form>
         </section>
+
+        <section class="v2-card produtividade-history-card no-print">
+            <div class="produtividade-card-heading">
+                <div><span class="v2-label">HISTÓRICO</span><h2>Todos os lançamentos</h2><p>Consulte, edite ou exclua registros de qualquer data.</p></div>
+                <span id="historicoContagem" class="produtividade-count">0 lançamentos</span>
+            </div>
+            <div class="produtividade-history-filters">
+                <label>Colaborador<select id="historicoFuncionario"><option value="">Todos os conferentes</option></select></label>
+                <label>Data inicial<input type="date" id="historicoDataInicial"></label>
+                <label>Data final<input type="date" id="historicoDataFinal"></label>
+                <button type="button" class="v2-btn produtividade-btn-secondary" id="btnLimparHistorico">Limpar filtros</button>
+            </div>
+            <div class="produtividade-table-wrap">
+                <table class="produtividade-table produtividade-history-table">
+                    <thead><tr><th>Data</th><th>Colaborador</th><th>SKUs</th><th>Bônus</th><th>Itens</th><th>Ações</th></tr></thead>
+                    <tbody id="produtividadeHistorico"><tr><td colspan="6" class="produtividade-empty">Carregando histórico...</td></tr></tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

@@ -1,4 +1,4 @@
-const estadoProdutividade = { funcionarios: [], lancamentos: [] };
+const estadoProdutividade = { funcionarios: [], lancamentos: [], historico: [] };
 const equipeRecebimento = ["bruno victor", "carlos henrique", "lucas pereira de almeida", "wellington da silva", "denis claudio", "cristian ryan", "wilson martins"];
 const $ = (id) => document.getElementById(id);
 const numero = (valor) => new Intl.NumberFormat("pt-BR").format(Number(valor) || 0);
@@ -12,8 +12,14 @@ async function iniciarProdutividade() {
     $("btnCancelarEdicao").addEventListener("click", limparFormulario);
     $("btnImprimir").addEventListener("click", () => window.print());
     $("btnBaixarImagem").addEventListener("click", baixarImagem);
+    $("historicoFuncionario").addEventListener("change", renderizarHistorico);
+    $("historicoDataInicial").addEventListener("change", renderizarHistorico);
+    $("historicoDataFinal").addEventListener("change", renderizarHistorico);
+    $("btnLimparHistorico").addEventListener("click", limparFiltrosHistorico);
     await carregarFuncionarios();
+    await selecionarUltimaDataComLancamento();
     await carregarLancamentos();
+    await carregarHistorico();
 }
 
 async function carregarFuncionarios() {
@@ -25,12 +31,22 @@ async function carregarFuncionarios() {
     });
     const select = $("funcionarioId");
     select.innerHTML = '<option value="">Selecione...</option>' + estadoProdutividade.funcionarios.map((f) => `<option value="${f.id}">${escapar(f.nome)}</option>`).join("");
+    $("historicoFuncionario").innerHTML = '<option value="">Todos os conferentes</option>' + estadoProdutividade.funcionarios.map((f) => `<option value="${f.id}">${escapar(f.nome)}</option>`).join("");
+}
+
+async function selecionarUltimaDataComLancamento() {
+    const ids = estadoProdutividade.funcionarios.map((f) => f.id);
+    if (!ids.length) return;
+    const { data, error } = await supabaseClient.from("lancamentos_produtividade").select("data").in("funcionario_id", ids).order("data", { ascending: false }).limit(1);
+    if (!error && data?.[0]?.data) $("produtividadeData").value = data[0].data;
 }
 
 async function carregarLancamentos() {
     ocultarAviso();
     const dataSelecionada = $("produtividadeData").value;
-    const { data, error } = await supabaseClient.from("lancamentos_produtividade").select("id,funcionario_id,data,skus,bonus,itens").eq("data", dataSelecionada);
+    const ids = estadoProdutividade.funcionarios.map((f) => f.id);
+    if (!ids.length) { estadoProdutividade.lancamentos = []; return renderizar(); }
+    const { data, error } = await supabaseClient.from("lancamentos_produtividade").select("id,funcionario_id,data,skus,bonus,itens").eq("data", dataSelecionada).in("funcionario_id", ids);
     if (error) {
         estadoProdutividade.lancamentos = [];
         renderizar();
@@ -38,6 +54,15 @@ async function carregarLancamentos() {
     }
     estadoProdutividade.lancamentos = (data || []).map((l) => ({ ...l, funcionario: estadoProdutividade.funcionarios.find((f) => f.id === l.funcionario_id) }));
     renderizar();
+}
+
+async function carregarHistorico() {
+    const ids = estadoProdutividade.funcionarios.map((f) => f.id);
+    if (!ids.length) { estadoProdutividade.historico = []; return renderizarHistorico(); }
+    const { data, error } = await supabaseClient.from("lancamentos_produtividade").select("id,funcionario_id,data,skus,bonus,itens").in("funcionario_id", ids).order("data", { ascending: false }).order("skus", { ascending: false });
+    if (error) return exibirAviso(`Não foi possível carregar o histórico: ${error.message}`, true);
+    estadoProdutividade.historico = (data || []).map((l) => ({ ...l, funcionario: estadoProdutividade.funcionarios.find((f) => f.id === l.funcionario_id) }));
+    renderizarHistorico();
 }
 
 function renderizar() {
@@ -75,11 +100,12 @@ async function salvarLancamento(evento) {
     const consulta = id ? supabaseClient.from("lancamentos_produtividade").update(registro).eq("id", id) : supabaseClient.from("lancamentos_produtividade").upsert(registro, { onConflict: "funcionario_id,data" });
     const { error } = await consulta;
     if (error) return exibirAviso(`Não foi possível salvar: ${error.message}`, true);
-    limparFormulario(); await carregarLancamentos(); exibirAviso("Lançamento salvo com sucesso.");
+    limparFormulario(); await carregarLancamentos(); await carregarHistorico(); exibirAviso("Lançamento salvo com sucesso.");
 }
 
-function editarLancamento(id) {
-    const l = estadoProdutividade.lancamentos.find((item) => String(item.id) === String(id)); if (!l) return;
+async function editarLancamento(id) {
+    const l = [...estadoProdutividade.lancamentos, ...estadoProdutividade.historico].find((item) => String(item.id) === String(id)); if (!l) return;
+    if ($("produtividadeData").value !== l.data) { $("produtividadeData").value = l.data; await carregarLancamentos(); }
     $("lancamentoId").value = l.id; $("funcionarioId").value = l.funcionario_id; $("campoSkus").value = l.skus; $("campoBonus").value = l.bonus; $("campoItens").value = l.itens;
     $("btnSalvarProdutividade").textContent = "Atualizar lançamento"; $("btnCancelarEdicao").hidden = false; $("produtividadeFormCard").scrollIntoView({ behavior: "smooth" });
 }
@@ -88,8 +114,19 @@ async function excluirLancamento(id) {
     if (!confirm("Deseja excluir este lançamento?")) return;
     const { error } = await supabaseClient.from("lancamentos_produtividade").delete().eq("id", id);
     if (error) return exibirAviso(`Não foi possível excluir: ${error.message}`, true);
-    await carregarLancamentos();
+    await carregarLancamentos(); await carregarHistorico();
 }
+
+function renderizarHistorico() {
+    const funcionario = $("historicoFuncionario").value;
+    const inicio = $("historicoDataInicial").value;
+    const fim = $("historicoDataFinal").value;
+    const linhas = estadoProdutividade.historico.filter((l) => (!funcionario || l.funcionario_id === funcionario) && (!inicio || l.data >= inicio) && (!fim || l.data <= fim));
+    $("historicoContagem").textContent = `${linhas.length} ${linhas.length === 1 ? "lançamento" : "lançamentos"}`;
+    $("produtividadeHistorico").innerHTML = linhas.length ? linhas.map((l) => `<tr><td>${formatarData(l.data)}</td><td class="produtividade-name">${escapar(l.funcionario?.nome || "Colaborador")}</td><td class="produtividade-number">${numero(l.skus)}</td><td>${numero(l.bonus)}</td><td>${numero(l.itens)}</td><td class="produtividade-row-actions"><button type="button" onclick="editarLancamento('${l.id}')">Editar</button><button type="button" onclick="excluirLancamento('${l.id}')">Excluir</button></td></tr>`).join("") : '<tr><td colspan="6" class="produtividade-empty">Nenhum lançamento encontrado.</td></tr>';
+}
+
+function limparFiltrosHistorico() { $("historicoFuncionario").value = ""; $("historicoDataInicial").value = ""; $("historicoDataFinal").value = ""; renderizarHistorico(); }
 
 function limparFormulario() { $("produtividadeForm").reset(); $("lancamentoId").value = ""; $("campoBonus").value = 0; $("campoItens").value = 0; $("btnSalvarProdutividade").textContent = "Salvar lançamento"; $("btnCancelarEdicao").hidden = true; }
 async function baixarImagem() { const area = $("produtividadeRelatorio"); const canvas = await html2canvas(area, { backgroundColor: "#080b0f", scale: 2 }); const link = document.createElement("a"); link.download = `relatorio-produtividade-${$("produtividadeData").value}.png`; link.href = canvas.toDataURL("image/png"); link.click(); }
@@ -97,3 +134,4 @@ function exibirAviso(texto, erro = false) { const el = $("produtividadeAviso"); 
 function ocultarAviso() { $("produtividadeAviso").hidden = true; }
 function escapar(texto) { const div = document.createElement("div"); div.textContent = texto || ""; return div.innerHTML; }
 function normalizar(texto) { return String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+function formatarData(data) { return new Date(`${data}T12:00:00`).toLocaleDateString("pt-BR"); }

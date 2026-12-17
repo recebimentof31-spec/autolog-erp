@@ -5601,7 +5601,7 @@ body[data-admin="true"] .fechamento-btn-reabrir {
 .produtividade-kpi strong { display:block; margin:7px 0 15px; font-size:42px; line-height:1; }
 .produtividade-kpi-skus strong { color:#60a5fa; }.produtividade-kpi-bonus strong { color:#facc5a; }.produtividade-kpi-itens strong { color:#62dfc4; }
 .produtividade-kpi p,.produtividade-card-heading p { margin:0; color:#aebbd0; }
-.produtividade-ranking-card,.produtividade-form-card { padding:25px; margin-bottom:22px; }
+.produtividade-ranking-card,.produtividade-form-card,.produtividade-history-card { padding:25px; margin-bottom:22px; }
 .produtividade-card-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:20px; }
 .produtividade-card-heading h2 { margin:4px 0 5px; font-size:25px; }.produtividade-count { color:#93b5e8; font-weight:800; }
 .produtividade-table-wrap { overflow-x:auto; }.produtividade-table { width:100%; border-collapse:separate; border-spacing:0 5px; }
@@ -5611,6 +5611,11 @@ body[data-admin="true"] .fechamento-btn-reabrir {
 .produtividade-progress-col { width:34%; }.produtividade-track { width:100%; height:11px; overflow:hidden; border-radius:20px; background:#253146; }.produtividade-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#60a5fa,#72d9c1); }
 .produtividade-row-actions { white-space:nowrap; }.produtividade-row-actions button { margin-right:6px; border:0; color:#ff8a3d; background:none; cursor:pointer; font-weight:800; }.produtividade-empty { padding:35px!important; text-align:center; color:#8190a6; }
 .produtividade-form { display:grid; grid-template-columns:minmax(220px,2fr) repeat(3,minmax(100px,1fr)) auto auto; align-items:end; gap:12px; }
+.produtividade-history-filters { display:grid; grid-template-columns:minmax(220px,2fr) repeat(2,minmax(150px,1fr)) auto; align-items:end; gap:12px; margin-bottom:18px; }
+.produtividade-history-filters label { display:grid; gap:7px; color:#94a3b8; font-size:11px; font-weight:800; text-transform:uppercase; }
+.produtividade-history-filters input,.produtividade-history-filters select { min-height:42px; padding:0 13px; border:1px solid #29313d; border-radius:9px; color:#f8fafc; background:#0b0f14; font:inherit; color-scheme:dark; }
+.produtividade-history-table td:first-child { white-space:nowrap; }
 @media (max-width:1000px){.produtividade-kpis{grid-template-columns:1fr}.produtividade-form{grid-template-columns:1fr 1fr}.produtividade-actions{margin-top:15px}.produtividade-progress-col{min-width:220px}}
-@media (max-width:600px){.produtividade-form{grid-template-columns:1fr}.produtividade-header{align-items:flex-start}.produtividade-actions{width:100%}}
+@media (max-width:1000px){.produtividade-history-filters{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.produtividade-form,.produtividade-history-filters{grid-template-columns:1fr}.produtividade-header{align-items:flex-start}.produtividade-actions{width:100%}}
 @media print { body.app-v2{background:#080b0f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.v2-sidebar,.no-print{display:none!important}.v2-main{margin:0!important;padding:14px!important;max-width:none}.produtividade-kpis{grid-template-columns:repeat(3,1fr)}.produtividade-ranking-card,.produtividade-kpi{break-inside:avoid}.produtividade-table td{padding:9px}.produtividade-header h1{font-size:36px} }
