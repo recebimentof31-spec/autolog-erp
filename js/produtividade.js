@@ -1,5 +1,5 @@
 const estadoProdutividade = { funcionarios: [], lancamentos: [] };
-const equipeRecebimento = ["bruno victor", "carlos henrique", "lucas almeida", "wellington silva", "denis claudio", "cristian ryan", "wilson martins", "derick bryan", "arao alves", "naelson melo", "antonio carlos"];
+const equipeRecebimento = ["bruno victor", "carlos henrique", "lucas pereira de almeida", "wellington da silva", "denis claudio", "cristian ryan", "wilson martins", "derick bryan", "arao alves", "naelson melo", "antonio carlos"];
 const $ = (id) => document.getElementById(id);
 const numero = (valor) => new Intl.NumberFormat("pt-BR").format(Number(valor) || 0);
 
