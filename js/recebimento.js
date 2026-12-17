@@ -29,7 +29,7 @@ async function carregarPermissao() {
   const { data: s } = await supabaseClient.auth.getSession(); const uid = s?.session?.user?.id; if (!uid) return;
   const { data } = await supabaseClient.from("perfis_usuario").select("papel").eq("auth_user_id", uid).maybeSingle();
   rec.papel = String(data?.papel || "").trim().toLowerCase(); rec.admin = ["admin","administrador"].includes(rec.papel); rec.podeEditar = rec.admin || ["apoio","agendamento"].includes(rec.papel);
-  el("btnNovaNota").hidden = !rec.podeEditar;
+  el("btnNovaNota").hidden = !rec.podeEditar || rec.aba === "posicoes";
   el("btnImportarPosicoes").hidden = !rec.podeEditar;
   el("btnNovaPosicao").hidden = !rec.podeEditar;
 }
