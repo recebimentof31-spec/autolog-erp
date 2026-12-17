@@ -5652,6 +5652,9 @@ body[data-admin="true"] .fechamento-btn-reabrir {
 .feedback-item-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:#95a3b7;font-size:12px}
 .feedback-item h3{margin:0 0 8px;font-size:16px;color:#fff}
 .feedback-item p{margin:6px 0;color:#c5cedb;white-space:pre-wrap;line-height:1.55}
+.feedback-admin-tools{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.feedback-admin-tools label{display:grid;gap:6px;color:#8e9bae;font-size:11px;font-weight:800;text-transform:uppercase}
+.feedback-admin-tools select{min-width:190px;border:1px solid #303846;border-radius:9px;background:#0c1117;color:#eef3f8;padding:10px 12px}
 .feedback-empty{padding:34px;text-align:center;color:#8190a5}
 @media(max-width:1050px){.avaliacao-niveis{grid-template-columns:repeat(2,minmax(120px,1fr))}.feedback-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.avaliacao-niveis{grid-template-columns:1fr}.avaliacao-nivel-area{align-items:stretch}.feedback-form-card,.feedback-info-card,.feedback-list-card{padding:18px}}

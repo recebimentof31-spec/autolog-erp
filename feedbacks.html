@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestão Inteligente - Feedbacks</title>
-    <link rel="stylesheet" href="css/v2.css?v=20261217-12">
+    <link rel="stylesheet" href="css/v2.css?v=20261217-14">
 </head>
 <body class="app-v2">
     <aside id="appSidebar" class="v2-sidebar"></aside>
@@ -23,10 +23,20 @@
         <section id="areaEnviarFeedback" class="feedback-grid">
             <article class="v2-card feedback-form-card">
                 <span class="v2-label">SUA PERCEPÇÃO</span>
-                <h2>Enviar feedback para Derick</h2>
+                <h2>Enviar feedback para a liderança</h2>
                 <p>O envio é opcional e limitado a um feedback por mês. Seja direto e descreva uma situação concreta.</p>
 
                 <form id="feedbackForm" class="feedback-form">
+                    <label>Para quem?
+                        <select id="feedbackDestinatario" required>
+                            <option value="">Selecione...</option>
+                            <option value="derick">Derick Bryan</option>
+                            <option value="arao">Arão Alves</option>
+                            <option value="naelson">Naelson Melo</option>
+                            <option value="antonio">Antonio Carlos</option>
+                        </select>
+                    </label>
+
                     <label>Assunto
                         <select id="feedbackCategoria" required>
                             <option value="">Selecione...</option>
@@ -73,18 +83,29 @@
                     <li>Inclua uma sugestão possível de melhoria.</li>
                     <li>Evite ofensas, ironias ou acusações sem contexto.</li>
                 </ul>
-                <p><strong>Importante:</strong> o envio não é anônimo. Se você ocultar o nome, ele não aparecerá normalmente, mas permanecerá registrado para responsabilização em caso de uso indevido.</p>
+                <p><strong>Importante:</strong> o envio não é anônimo. Se você ocultar o nome, ele não aparecerá normalmente, mas permanecerá registrado para responsabilização em caso de uso indevido. É permitido um feedback por destinatário a cada mês.</p>
             </aside>
         </section>
 
         <section id="areaFeedbacksRecebidos" class="v2-card feedback-list-card" hidden>
             <div class="produtividade-card-heading">
                 <div>
-                    <span class="v2-label">VISÃO DO ADMINISTRADOR</span>
+                    <span class="v2-label" id="feedbackListaLabel">VISÃO DO ADMINISTRADOR</span>
                     <h2>Feedbacks recebidos</h2>
-                    <p>Relatos enviados pela equipe para apoiar seu desenvolvimento como líder.</p>
+                    <p id="feedbackListaDescricao">Relatos enviados pela equipe para apoiar o desenvolvimento da liderança.</p>
                 </div>
-                <span id="feedbackContagem" class="produtividade-count">0 feedbacks</span>
+                <div class="feedback-admin-tools">
+                    <label id="feedbackFiltroBox" hidden>Destinatário
+                        <select id="feedbackFiltroDestinatario">
+                            <option value="">Todos</option>
+                            <option value="derick">Derick Bryan</option>
+                            <option value="arao">Arão Alves</option>
+                            <option value="naelson">Naelson Melo</option>
+                            <option value="antonio">Antonio Carlos</option>
+                        </select>
+                    </label>
+                    <span id="feedbackContagem" class="produtividade-count">0 feedbacks</span>
+                </div>
             </div>
             <div id="feedbackLista" class="feedback-list"></div>
         </section>
@@ -92,8 +113,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
-    <script src="js/layout.js?v=20261217-12"></script>
-    <script src="js/feedbacks.js?v=20261217-12"></script>
+    <script src="js/layout.js?v=20261217-14"></script>
+    <script src="js/feedbacks.js?v=20261217-14"></script>
     <script>carregarLayout("feedbacks");</script>
 </body>
 </html>
