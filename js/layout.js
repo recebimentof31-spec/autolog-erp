@@ -118,6 +118,14 @@ Visão Geral
             </a>
 
             <a
+                href="recebimento.html"
+                class="${paginaAtiva === "recebimento" ? "active" : ""}"
+            >
+                <span>▣</span>
+                Recebimento
+            </a>
+
+            <a
                 href="configuracoes.html"
                 id="menuConfiguracoes"
                 class="${

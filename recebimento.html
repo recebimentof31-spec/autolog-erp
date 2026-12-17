@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Inteligente - Recebimento</title>
+    <link rel="stylesheet" href="css/v2.css?v=20261218-1">
+</head>
+<body class="app-v2">
+    <aside id="appSidebar" class="v2-sidebar"></aside>
+    <main class="v2-main recebimento-page">
+        <header class="v2-page-header">
+            <div><span class="v2-label">OPERAÇÃO</span><h1>Recebimento</h1><p>Agendamentos, valores recebidos e posição das notas fiscais.</p></div>
+            <button id="btnNovaNota" class="v2-btn v2-btn-primary" hidden>Nova nota</button>
+        </header>
+        <div id="recebimentoAviso" class="produtividade-alert" hidden></div>
+
+        <nav class="recebimento-tabs no-print" aria-label="Áreas do recebimento">
+            <button class="active" data-tab="agenda">Agendamentos</button>
+            <button data-tab="valores">Valores recebidos</button>
+            <button data-tab="posicoes">Posição das NFs</button>
+        </nav>
+
+        <section id="recebimentoFormCard" class="v2-card recebimento-form-card no-print" hidden>
+            <div class="produtividade-card-heading"><div><span class="v2-label">CADASTRO ÚNICO</span><h2 id="tituloFormNota">Nova nota</h2><p>A nota será aproveitada nas três áreas do módulo.</p></div></div>
+            <form id="recebimentoForm" class="recebimento-form">
+                <input type="hidden" id="notaId">
+                <label>Data prevista<input type="date" id="notaDataPrevista" required></label>
+                <label>Data recebida<input type="date" id="notaDataRecebimento"></label>
+                <label>NF<input type="text" id="notaNumero" required></label>
+                <label>Fornecedor<input type="text" id="notaFornecedor" required></label>
+                <label>Transportadora<input type="text" id="notaTransportadora"></label>
+                <label>Volumes<input type="text" id="notaVolumes"></label>
+                <label>Origem<select id="notaOrigem" required><option value="Compra">Compra</option><option value="Transferência">Transferência</option></select></label>
+                <label>Filial de origem<input type="text" id="notaFilialOrigem" placeholder="Ex.: Filial 26"></label>
+                <label>Valor da mercadoria<input type="number" id="notaValor" min="0" step="0.01" placeholder="0,00"></label>
+                <label>Status<select id="notaStatus" required><option>Agendada</option><option>Aguardando embarque</option><option>Em trânsito</option><option>Recebida</option><option>Integrada</option><option>Pendência</option><option>Cancelada</option></select></label>
+                <label>Vencimento<input type="date" id="notaVencimento"></label>
+                <label>Conhecimento/CT-e<input type="text" id="notaConhecimento"></label>
+                <label class="recebimento-field-wide">Posição atual<input type="text" id="notaPosicao" placeholder="Ex.: mercadoria aguardando embarque"></label>
+                <label class="recebimento-field-wide">Observações<textarea id="notaObservacoes" rows="3"></textarea></label>
+                <div class="recebimento-form-actions recebimento-field-wide"><button class="v2-btn v2-btn-primary" type="submit">Salvar nota</button><button class="v2-btn produtividade-btn-secondary" type="button" id="btnCancelarNota">Cancelar</button></div>
+            </form>
+        </section>
+
+        <section id="tabAgenda" class="recebimento-tab-panel active">
+            <div class="recebimento-toolbar no-print">
+                <label>Data da programação<input type="date" id="agendaData"></label>
+                <label>Status<select id="agendaStatus"><option value="">Todos</option><option>Agendada</option><option>Recebida</option><option>Integrada</option><option>Pendência</option><option>Cancelada</option></select></label>
+                <button class="v2-btn produtividade-btn-secondary" id="btnAgendaAmanha">Próximo dia</button>
+                <button class="v2-btn v2-btn-primary" id="btnImprimirAgenda">Imprimir / PDF</button>
+            </div>
+            <article class="v2-card recebimento-report" id="agendaImpressao">
+                <header class="recebimento-print-header"><img src="img/logo-appc.webp" alt="Padre Cícero Auto Peças"><div><strong>PROGRAMAÇÃO DE RECEBIMENTO</strong><span>Filial 31 • Recife</span></div></header>
+                <div class="recebimento-report-heading"><div><span class="v2-label">PROGRAMAÇÃO</span><h2 id="agendaTitulo">Cargas previstas</h2></div><div class="recebimento-summary"><span><b id="agendaTotalCargas">0</b> cargas</span><span><b id="agendaTotalVolumes">0</b> volumes</span></div></div>
+                <div class="produtividade-table-wrap"><table class="produtividade-table recebimento-table"><thead><tr><th>NF</th><th>Fornecedor</th><th>Transportadora</th><th>Volumes</th><th>Status</th><th>Observações</th><th class="no-print">Ações</th></tr></thead><tbody id="agendaTabela"></tbody></table></div>
+                <div class="recebimento-print-notes"><strong>OBSERVAÇÕES OPERACIONAIS</strong><div></div><div></div><div></div></div>
+            </article>
+        </section>
+
+        <section id="tabValores" class="recebimento-tab-panel">
+            <div class="recebimento-toolbar no-print"><label>Data recebida<input type="date" id="valoresData"></label><button class="v2-btn v2-btn-primary" id="btnImprimirValores">Imprimir / PDF</button></div>
+            <section class="produtividade-kpis recebimento-kpis"><article class="v2-card produtividade-kpi produtividade-kpi-skus"><small>Compras</small><strong id="totalCompras">R$ 0,00</strong><p id="qtdCompras">0 notas</p></article><article class="v2-card produtividade-kpi produtividade-kpi-bonus"><small>Transferências</small><strong id="totalTransferencias">R$ 0,00</strong><p id="qtdTransferencias">0 notas</p></article><article class="v2-card produtividade-kpi produtividade-kpi-itens"><small>Total recebido</small><strong id="totalRecebido">R$ 0,00</strong><p id="qtdNotasRecebidas">0 notas</p></article></section>
+            <article class="v2-card recebimento-report"><div class="recebimento-report-heading"><div><span class="v2-label">VALORES</span><h2 id="valoresTitulo">Recebimento diário</h2></div></div><div class="produtividade-table-wrap"><table class="produtividade-table recebimento-table"><thead><tr><th>NF</th><th>Fornecedor</th><th>Origem</th><th>Volumes</th><th>Valor</th><th class="no-print">Ações</th></tr></thead><tbody id="valoresTabela"></tbody></table></div></article>
+        </section>
+
+        <section id="tabPosicoes" class="recebimento-tab-panel">
+            <div class="recebimento-toolbar no-print"><label>Buscar NF ou fornecedor<input type="search" id="posicaoBusca" placeholder="Digite para pesquisar"></label><label>Status<select id="posicaoStatus"><option value="">Todos</option><option>Agendada</option><option>Aguardando embarque</option><option>Em trânsito</option><option>Recebida</option><option>Integrada</option><option>Pendência</option><option>Cancelada</option></select></label><button class="v2-btn v2-btn-primary" id="btnImprimirPosicoes">Imprimir / PDF</button></div>
+            <article class="v2-card recebimento-report"><div class="recebimento-report-heading"><div><span class="v2-label">ACOMPANHAMENTO</span><h2>Posição das notas fiscais</h2></div><span id="posicaoContagem" class="produtividade-count">0 notas</span></div><div class="produtividade-table-wrap"><table class="produtividade-table recebimento-table"><thead><tr><th>NF</th><th>Fornecedor</th><th>Vencimento</th><th>Status</th><th>Posição/observação</th><th class="no-print">Ações</th></tr></thead><tbody id="posicoesTabela"></tbody></table></div></article>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase.js"></script><script src="js/layout.js?v=20261218-1"></script><script src="js/recebimento.js?v=20261218-1"></script><script>carregarLayout("recebimento");</script>
+</body>
+</html>
