@@ -11,6 +11,8 @@ window.perfilUsuarioAtual = null;
 
 function carregarLayout(paginaAtiva = "") {
 
+    window.paginaAtivaAtual = paginaAtiva;
+
     const sidebar =
         document.getElementById(
             "appSidebar"
@@ -69,6 +71,7 @@ Visão Geral
 
             <a
                 href="avaliacoes.html"
+                id="menuAvaliacoes"
                 class="${
                     paginaAtiva === "avaliacoes"
                         ? "active"
@@ -539,6 +542,11 @@ function obterNomePapel(
             return "Líder";
 
 
+        case "agendamento":
+
+            return "Agendamento";
+
+
         case "colaborador":
 
             return "Colaborador";
@@ -574,6 +582,59 @@ function aplicarPermissoesUsuario(
         papel === "admin"
         ||
         papel === "administrador";
+
+    const ehAgendamento =
+        papel === "agendamento";
+
+
+    // =============================================
+    // AVALIAÇÕES
+    // AGENDAMENTO NÃO AVALIA CONFERENTES
+    // =============================================
+
+    const menuAvaliacoes =
+        document.getElementById(
+            "menuAvaliacoes"
+        );
+
+    if (menuAvaliacoes) {
+
+        menuAvaliacoes.style.display =
+            ehAgendamento
+                ? "none"
+                : "";
+
+    }
+
+    const botaoNovaAvaliacao =
+        document.getElementById(
+            "botaoNovaAvaliacao"
+        );
+
+    if (botaoNovaAvaliacao) {
+
+        botaoNovaAvaliacao.hidden =
+            ehAgendamento;
+
+    }
+
+    if (
+        ehAgendamento
+        &&
+        window.paginaAtivaAtual === "avaliacoes"
+    ) {
+
+        alert(
+            "Este perfil não possui permissão para realizar avaliações."
+        );
+
+        window.location.replace(
+            "dashboard.html"
+        );
+
+        return;
+
+    }
 
 
     // =============================================
@@ -617,7 +678,8 @@ function aplicarPermissoesUsuario(
         "Permissões aplicadas:",
         {
             papel,
-            ehAdmin
+            ehAdmin,
+            ehAgendamento
         }
     );
 
@@ -664,6 +726,24 @@ function usuarioEhLider() {
 
 
     return papel === "lider";
+
+}
+
+
+function usuarioEhAgendamento() {
+
+    const papel =
+        String(
+            window
+                .perfilUsuarioAtual
+                ?.papel
+            || ""
+        )
+            .trim()
+            .toLowerCase();
+
+
+    return papel === "agendamento";
 
 }
 
