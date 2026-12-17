@@ -6,16 +6,12 @@ create table if not exists public.feedbacks_lideranca (
   sugestao text not null,
   competencia date not null,
   anonimo boolean not null default true,
-  autor_perfil_id uuid references public.perfis_usuario(id) on delete set null,
-  created_at timestamptz not null default now(),
-  constraint feedback_identificacao_coerente check (
-    (anonimo is true and autor_perfil_id is null)
-    or
-    (anonimo is false and autor_perfil_id is not null)
-  )
+  autor_perfil_id uuid not null references public.perfis_usuario(id) on delete restrict,
+  created_at timestamptz not null default now()
 );
 
 alter table public.feedbacks_lideranca enable row level security;
+alter table public.feedbacks_lideranca drop constraint if exists feedback_identificacao_coerente;
 
 create table if not exists public.feedbacks_envios_mensais (
   auth_user_id uuid not null,
@@ -91,7 +87,7 @@ begin
     trim(p_categoria), nullif(trim(coalesce(p_ponto_positivo, '')), ''),
     trim(p_melhoria), trim(p_sugestao), v_competencia,
     coalesce(p_anonimo, true),
-    case when coalesce(p_anonimo, true) then null else v_perfil end
+    v_perfil
   ) returning id into v_feedback;
 
   return v_feedback;

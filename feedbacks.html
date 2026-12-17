@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestão Inteligente - Feedbacks</title>
-    <link rel="stylesheet" href="css/v2.css?v=20261217-11">
+    <link rel="stylesheet" href="css/v2.css?v=20261217-12">
 </head>
 <body class="app-v2">
     <aside id="appSidebar" class="v2-sidebar"></aside>
@@ -53,8 +53,12 @@
 
                     <label class="feedback-anonimo">
                         <input type="checkbox" id="feedbackAnonimo" checked>
-                        Enviar sem registrar meu nome
+                        Ocultar meu nome na visualização
                     </label>
+
+                    <small class="feedback-confidencialidade">
+                        Sua identificação ficará confidencial, mas poderá ser consultada pelo administrador em caso de uso indevido.
+                    </small>
 
                     <button type="submit" class="v2-btn v2-btn-primary" id="btnEnviarFeedback">Enviar feedback</button>
                 </form>
@@ -69,7 +73,7 @@
                     <li>Inclua uma sugestão possível de melhoria.</li>
                     <li>Evite ofensas, ironias ou acusações sem contexto.</li>
                 </ul>
-                <p><strong>Importante:</strong> no envio anônimo, o nome e o perfil do autor não são gravados. Ainda assim, detalhes do texto ou o momento do envio podem permitir deduções.</p>
+                <p><strong>Importante:</strong> o envio não é anônimo. Se você ocultar o nome, ele não aparecerá normalmente, mas permanecerá registrado para responsabilização em caso de uso indevido.</p>
             </aside>
         </section>
 
@@ -88,8 +92,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
-    <script src="js/layout.js?v=20261217-11"></script>
-    <script src="js/feedbacks.js?v=20261217-11"></script>
+    <script src="js/layout.js?v=20261217-12"></script>
+    <script src="js/feedbacks.js?v=20261217-12"></script>
     <script>carregarLayout("feedbacks");</script>
 </body>
 </html>

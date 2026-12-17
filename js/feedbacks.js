@@ -1,4 +1,4 @@
-const feedbackEstado = { perfil: null, admin: false };
+const feedbackEstado = { perfil: null, admin: false, itens: [] };
 
 document.addEventListener("DOMContentLoaded", iniciarFeedbacks);
 
@@ -74,6 +74,7 @@ async function carregarFeedbacks() {
 
     const lista = document.getElementById("feedbackLista");
     const itens = data || [];
+    feedbackEstado.itens = itens;
     document.getElementById("feedbackContagem").textContent = `${itens.length} feedback${itens.length === 1 ? "" : "s"}`;
 
     if (!itens.length) {
@@ -84,15 +85,35 @@ async function carregarFeedbacks() {
     lista.innerHTML = itens.map(item => `
         <article class="feedback-item">
             <div class="feedback-item-head">
-                <span>${escaparFeedback(item.anonimo ? "Anônimo" : item.autor?.nome_exibicao || "Usuário identificado")}</span>
+                <span id="feedbackAutor-${item.id}">${escaparFeedback(item.anonimo ? "Identificação confidencial" : item.autor?.nome_exibicao || "Usuário identificado")}</span>
                 <span>${new Date(item.created_at).toLocaleString("pt-BR")}</span>
             </div>
             <h3>${escaparFeedback(item.categoria)}</h3>
             ${item.ponto_positivo ? `<p><strong>O que está funcionando:</strong> ${escaparFeedback(item.ponto_positivo)}</p>` : ""}
             <p><strong>O que precisa melhorar:</strong> ${escaparFeedback(item.melhoria)}</p>
             <p><strong>Sugestão:</strong> ${escaparFeedback(item.sugestao)}</p>
+            ${item.anonimo ? `<button type="button" class="v2-btn produtividade-btn-secondary feedback-revelar" data-feedback-id="${item.id}">Revelar identificação</button>` : ""}
         </article>
     `).join("");
+
+    lista.querySelectorAll(".feedback-revelar").forEach(botao => {
+        botao.addEventListener("click", () => revelarAutorFeedback(botao));
+    });
+}
+
+function revelarAutorFeedback(botao) {
+    const item = feedbackEstado.itens.find(feedback => feedback.id === botao.dataset.feedbackId);
+    if (!item) return;
+
+    const confirmar = window.confirm(
+        "A identificação confidencial deve ser consultada somente em caso de uso indevido. Deseja revelar o autor?"
+    );
+
+    if (!confirmar) return;
+
+    const autor = item.autor?.nome_exibicao || "Usuário não identificado";
+    document.getElementById(`feedbackAutor-${item.id}`).textContent = autor;
+    botao.remove();
 }
 
 function mostrarAviso(texto, erro = false) {
