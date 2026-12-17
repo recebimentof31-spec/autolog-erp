@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Inteligente - Liderança e apoio</title>
+    <link rel="stylesheet" href="css/v2.css?v=20261217-15">
+</head>
+<body class="app-v2">
+    <aside id="appSidebar" class="v2-sidebar"></aside>
+
+    <main class="v2-main lideranca-page">
+        <header class="v2-page-header">
+            <div>
+                <span class="v2-label">ACOMPANHAMENTO MENSAL</span>
+                <h1>Avaliação de liderança e apoio</h1>
+                <p>Avalie as entregas de Arão, Naelson, Antonio Carlos e Helena conforme suas responsabilidades.</p>
+            </div>
+        </header>
+
+        <div id="liderancaAviso" class="feedback-alert" hidden></div>
+
+        <section class="v2-card lideranca-dados-card">
+            <div>
+                <span class="v2-label">DADOS DA AVALIAÇÃO</span>
+                <h2>Período e pessoa avaliada</h2>
+            </div>
+            <div class="lideranca-dados-grid">
+                <label>Pessoa avaliada
+                    <select id="liderancaFuncionario" required>
+                        <option value="">Carregando...</option>
+                    </select>
+                </label>
+                <label>Competência
+                    <input type="month" id="liderancaCompetencia" required>
+                </label>
+            </div>
+        </section>
+
+        <section class="lideranca-main-grid">
+            <article class="v2-card lideranca-criterios-card">
+                <div class="avaliacao-criterios-header">
+                    <div>
+                        <span class="v2-label">CRITÉRIOS</span>
+                        <h2>Avaliação mensal</h2>
+                        <p>Escolha o nível que melhor representa as entregas observadas no período.</p>
+                    </div>
+                    <span class="avaliacao-total-badge">Total: 100 pontos</span>
+                </div>
+
+                <div class="lideranca-criterio">
+                    <div class="avaliacao-criterio-info">
+                        <strong>Execução da função</strong>
+                        <span id="descricaoExecucao">Selecione a pessoa avaliada para visualizar suas responsabilidades.</span>
+                    </div>
+                    <div class="avaliacao-niveis lideranca-niveis" data-criterio="execucao_funcao">
+                        <button type="button" data-nivel="1" data-valor="8">Crítico</button>
+                        <button type="button" data-nivel="2" data-valor="15">Precisa melhorar</button>
+                        <button type="button" data-nivel="3" data-valor="21">Adequado</button>
+                        <button type="button" data-nivel="4" data-valor="26">Muito bom</button>
+                        <button type="button" data-nivel="5" data-valor="30">Excelente</button>
+                    </div>
+                    <input type="hidden" id="execucao_funcao" value="">
+                </div>
+
+                <div class="lideranca-criterio">
+                    <div class="avaliacao-criterio-info">
+                        <strong>Organização e controle</strong>
+                        <span>Controle de pendências, registros, prazos e organização da própria área de responsabilidade.</span>
+                    </div>
+                    <div class="avaliacao-niveis lideranca-niveis" data-criterio="organizacao_controle">
+                        <button type="button" data-nivel="1" data-valor="5">Crítico</button>
+                        <button type="button" data-nivel="2" data-valor="10">Precisa melhorar</button>
+                        <button type="button" data-nivel="3" data-valor="14">Adequado</button>
+                        <button type="button" data-nivel="4" data-valor="17">Muito bom</button>
+                        <button type="button" data-nivel="5" data-valor="20">Excelente</button>
+                    </div>
+                    <input type="hidden" id="organizacao_controle" value="">
+                </div>
+
+                <div class="lideranca-criterio">
+                    <div class="avaliacao-criterio-info">
+                        <strong>Apoio à equipe e à operação</strong>
+                        <span>Contribuição para solucionar problemas, compartilhar informações e manter o setor funcionando.</span>
+                    </div>
+                    <div class="avaliacao-niveis lideranca-niveis" data-criterio="apoio_operacao">
+                        <button type="button" data-nivel="1" data-valor="5">Crítico</button>
+                        <button type="button" data-nivel="2" data-valor="10">Precisa melhorar</button>
+                        <button type="button" data-nivel="3" data-valor="14">Adequado</button>
+                        <button type="button" data-nivel="4" data-valor="17">Muito bom</button>
+                        <button type="button" data-nivel="5" data-valor="20">Excelente</button>
+                    </div>
+                    <input type="hidden" id="apoio_operacao" value="">
+                </div>
+
+                <div class="lideranca-criterio">
+                    <div class="avaliacao-criterio-info">
+                        <strong>Comunicação e retorno</strong>
+                        <span>Clareza nas informações, retorno das demandas e comunicação antecipada de dificuldades.</span>
+                    </div>
+                    <div class="avaliacao-niveis lideranca-niveis" data-criterio="comunicacao_retorno">
+                        <button type="button" data-nivel="1" data-valor="4">Crítico</button>
+                        <button type="button" data-nivel="2" data-valor="8">Precisa melhorar</button>
+                        <button type="button" data-nivel="3" data-valor="11">Adequado</button>
+                        <button type="button" data-nivel="4" data-valor="13">Muito bom</button>
+                        <button type="button" data-nivel="5" data-valor="15">Excelente</button>
+                    </div>
+                    <input type="hidden" id="comunicacao_retorno" value="">
+                </div>
+
+                <div class="lideranca-criterio">
+                    <div class="avaliacao-criterio-info">
+                        <strong>Responsabilidade e postura</strong>
+                        <span>Comprometimento, confiança, disciplina, cumprimento de orientações e responsabilidade pelos resultados.</span>
+                    </div>
+                    <div class="avaliacao-niveis lideranca-niveis" data-criterio="responsabilidade_postura">
+                        <button type="button" data-nivel="1" data-valor="4">Crítico</button>
+                        <button type="button" data-nivel="2" data-valor="8">Precisa melhorar</button>
+                        <button type="button" data-nivel="3" data-valor="11">Adequado</button>
+                        <button type="button" data-nivel="4" data-valor="13">Muito bom</button>
+                        <button type="button" data-nivel="5" data-valor="15">Excelente</button>
+                    </div>
+                    <input type="hidden" id="responsabilidade_postura" value="">
+                </div>
+
+                <label class="lideranca-observacoes">Evidências e observações
+                    <textarea id="liderancaObservacoes" maxlength="3000" placeholder="Registre fatos do período, orientações realizadas e pontos de acompanhamento."></textarea>
+                    <small>Obrigatório quando algum critério for Crítico, Precisa melhorar ou Excelente.</small>
+                </label>
+            </article>
+
+            <aside class="lideranca-aside">
+                <article class="v2-card avaliacao-resultado-card">
+                    <span class="v2-label">RESULTADO</span>
+                    <h2>Nota final</h2>
+                    <div class="avaliacao-nota"><strong id="liderancaNota">0</strong><span>/ 100</span></div>
+                    <div id="liderancaClassificacao" class="avaliacao-classificacao">Aguardando avaliação</div>
+                    <button type="button" id="btnSalvarLideranca" class="v2-btn v2-btn-primary">Salvar avaliação</button>
+                </article>
+
+                <article class="v2-card lideranca-feedback-card">
+                    <span class="v2-label">PERCEPÇÃO DA EQUIPE</span>
+                    <h2>Feedbacks do período</h2>
+                    <p id="liderancaFeedbackResumo">Selecione a pessoa e a competência.</p>
+                    <div id="liderancaFeedbackLista" class="lideranca-feedback-list"></div>
+                    <a href="feedbacks.html" class="v2-btn produtividade-btn-secondary">Abrir todos os feedbacks</a>
+                </article>
+            </aside>
+        </section>
+
+        <section class="v2-card lideranca-historico-card">
+            <div class="produtividade-card-heading">
+                <div><span class="v2-label">HISTÓRICO</span><h2>Avaliações realizadas</h2></div>
+                <span id="liderancaHistoricoContagem" class="produtividade-count">0 avaliações</span>
+            </div>
+            <div class="produtividade-table-wrap">
+                <table class="produtividade-table">
+                    <thead><tr><th>Competência</th><th>Pessoa</th><th>Nota</th><th>Resultado</th><th>Ações</th></tr></thead>
+                    <tbody id="liderancaHistorico"><tr><td colspan="5" class="produtividade-empty">Carregando...</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/layout.js?v=20261217-15"></script>
+    <script src="js/avaliacao-lideranca.js?v=20261217-15"></script>
+    <script>carregarLayout("avaliacao-lideranca");</script>
+</body>
+</html>

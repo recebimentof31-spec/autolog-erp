@@ -95,6 +95,19 @@ Visão Geral
                 Feedbacks
             </a>
 
+            <a
+                href="avaliacao-lideranca.html"
+                id="menuAvaliacaoLideranca"
+                class="${
+                    paginaAtiva === "avaliacao-lideranca"
+                        ? "active"
+                        : ""
+                }"
+            >
+                <span>◇</span>
+                Liderança e apoio
+            </a>
+
 
             <a
                 href="ranking.html"
@@ -668,6 +681,18 @@ function aplicarPermissoesUsuario(
                 ? ""
                 : "none";
 
+    }
+
+    const menuAvaliacaoLideranca =
+        document.getElementById("menuAvaliacaoLideranca");
+
+    if (menuAvaliacaoLideranca) {
+        menuAvaliacaoLideranca.style.display = ehAdmin ? "" : "none";
+    }
+
+    if (!ehAdmin && window.paginaAtivaAtual === "avaliacao-lideranca") {
+        window.location.replace("dashboard.html");
+        return;
     }
 
 
