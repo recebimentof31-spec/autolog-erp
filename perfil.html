@@ -468,6 +468,12 @@ transition:
             min-height: 20px;
         }
 
+        .perfil-dados-protegidos {
+            margin: 18px 0 0;
+            color: #778394;
+            font-size: 12px;
+        }
+
 
         /* =====================================================
            SEGURANÇA
@@ -1194,6 +1200,10 @@ body.app-v2 .v2-main {
 
                 </div>
 
+                <p class="perfil-dados-protegidos">
+                    Nome, cargo, horário e acesso são gerenciados pelo administrador.
+                </p>
+
 
                 <!-- =================================================
                      INFORMAÇÕES
@@ -1227,14 +1237,14 @@ body.app-v2 .v2-main {
                     <div class="perfil-campo">
 
                         <label for="perfilNome">
-                            Nome de exibição
+                            Nome completo
                         </label>
 
                         <input
                             id="perfilNome"
                             type="text"
-                            placeholder="Seu nome"
-                            maxlength="80"
+                            disabled
+                            title="O nome é gerenciado no cadastro de funcionários"
                         >
 
                     </div>
@@ -1301,15 +1311,6 @@ body.app-v2 .v2-main {
                         type="button"
                     >
                         Alterar foto
-                    </button>
-
-
-                    <button
-                        class="btn-perfil btn-salvar"
-                        id="btnSalvarPerfil"
-                        type="button"
-                    >
-                        Salvar alterações
                     </button>
 
 
