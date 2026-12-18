@@ -32,6 +32,7 @@ function renderizarEquipe(lista) {
 
     grid.innerHTML = lista.map(item => {
         const nome = escaparEquipe(item.nome || "Colaborador");
+        const indicadores = indicadoresEquipe(item);
         const avatar = item.avatar_url
             ? `<img src="${escaparEquipe(item.avatar_url)}" alt="Foto de ${nome}">`
             : escaparEquipe(iniciaisEquipe(item.nome));
@@ -42,13 +43,37 @@ function renderizarEquipe(lista) {
                 <p>${escaparEquipe(item.cargo || "Colaborador")} · ${escaparEquipe(item.turno || "Horário não informado")}</p>
             </div>
             <div class="equipe-card-numeros">
-                <span><small>Média</small><strong>${numeroEquipe(item.media_avaliacoes, 1)}</strong></span>
-                <span><small>SKUs</small><strong>${numeroEquipe(item.total_skus)}</strong></span>
-                <span><small>Metas</small><strong>${numeroEquipe(item.dias_meta)}</strong></span>
+                ${indicadores.map(i => `<span><small>${escaparEquipe(i.label)}</small><strong>${escaparEquipe(i.valor)}</strong></span>`).join("")}
             </div>
             <a class="v2-btn-primary equipe-ver-perfil" href="trofeus.html?id=${encodeURIComponent(item.id)}">Ver conquistas</a>
         </article>`;
     }).join("");
+}
+
+function indicadoresEquipe(item) {
+    const trilha = identificarTrilhaEquipe(item);
+    if (trilha === "lideranca") return [
+        { label: "Média liderança", valor: numeroEquipe(item.media_avaliacoes, 1) },
+        { label: "Ciclos", valor: numeroEquipe(item.total_avaliacoes) },
+        { label: "Melhor nota", valor: numeroEquipe(item.melhor_nota) }
+    ];
+    if (trilha === "agendamento") return [
+        { label: "Agendamentos", valor: numeroEquipe(item.total_agendamentos) },
+        { label: "Recebidas", valor: numeroEquipe(item.total_recebidas) },
+        { label: "Posições", valor: numeroEquipe(item.total_posicoes) }
+    ];
+    return [
+        { label: "Média", valor: numeroEquipe(item.media_avaliacoes, 1) },
+        { label: "SKUs", valor: numeroEquipe(item.total_skus) },
+        { label: "Metas", valor: numeroEquipe(item.dias_meta) }
+    ];
+}
+
+function identificarTrilhaEquipe(item = {}) {
+    const cargo = String(item.cargo || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (cargo.includes("agendamento")) return "agendamento";
+    if (cargo.includes("lider") || cargo.includes("encarregado") || cargo.includes("supervisor")) return "lideranca";
+    return item.trilha || "conferente";
 }
 
 function avisoEquipe(texto, erro = false) { const el = document.getElementById("equipeAviso"); if (!el) return; el.textContent = texto; el.className = `feedback-alert${erro ? " erro" : ""}`; el.hidden = false; }

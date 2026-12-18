@@ -19,6 +19,9 @@ git commit -m "feat: adiciona equipe e sala de trofeus"
 git push origin main
 ```
 
+Depois que a Vercel concluir a publicação, abra a página e pressione **Ctrl + F5**. A versão
+`20261218-5` dos arquivos força a troca do visual antigo das medalhas.
+
 ## Regras automáticas iniciais
 
 - Primeiro passo: pelo menos um dia com 120 SKUs.
@@ -28,3 +31,17 @@ git push origin main
 - Desempenho excelente: avaliação igual ou superior a 90.
 - Consistência: quatro avaliações consecutivas com nota igual ou superior a 80.
 - Pódio do mês: uma das três maiores somas mensais de SKUs.
+
+### Liderança
+
+- Aplicada automaticamente a Líder, Encarregado e Supervisor (Arão, Naelson, Antônio e funções equivalentes).
+- Utiliza somente as avaliações mensais da área **Liderança e apoio**.
+- Considera primeiro ciclo, nota de referência, apoio à operação, comunicação, condução da equipe,
+  evolução, consistência e destaque mensal.
+
+### Agendamento
+
+- Aplicada automaticamente ao cargo **Agendamento** (Helena).
+- Utiliza os registros de agendamento, recebimentos, valores e posições de NFs.
+- Considera agenda organizada, fluxo de agendamentos, recebimentos, controle de valores,
+  retorno à matriz, consistência operacional e carteira de notas acompanhada.

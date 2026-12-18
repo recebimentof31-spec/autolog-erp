@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestão Inteligente - Sala de Troféus</title>
-    <link rel="stylesheet" href="css/v2.css?v=20261218-3">
+    <link rel="stylesheet" href="css/v2.css?v=20261218-5">
 </head>
 <body class="app-v2">
     <aside id="appSidebar" class="v2-sidebar"></aside>
@@ -23,7 +23,7 @@
         <section id="trofeusHero" class="v2-card trofeus-hero" hidden>
             <div id="trofeusAvatar" class="trofeus-avatar">--</div>
             <div class="trofeus-identidade">
-                <span class="v2-label">PERFIL DO COLABORADOR</span>
+                <span id="trofeusTipo" class="v2-label">PERFIL DO COLABORADOR</span>
                 <h2 id="trofeusNome">Carregando...</h2>
                 <p id="trofeusCargo">-</p>
             </div>
@@ -34,10 +34,10 @@
         </section>
 
         <section id="trofeusKpis" class="trofeus-kpis" hidden>
-            <article class="v2-card"><small>Média das avaliações</small><strong id="trofeusMedia">0,0</strong></article>
-            <article class="v2-card"><small>SKUs acumulados</small><strong id="trofeusSkus">0</strong></article>
-            <article class="v2-card"><small>Metas alcançadas</small><strong id="trofeusMetas">0</strong></article>
-            <article class="v2-card"><small>Pódios mensais</small><strong id="trofeusPodios">0</strong></article>
+            <article class="v2-card"><small id="trofeusKpiLabel1">Média das avaliações</small><strong id="trofeusKpi1">0,0</strong></article>
+            <article class="v2-card"><small id="trofeusKpiLabel2">SKUs acumulados</small><strong id="trofeusKpi2">0</strong></article>
+            <article class="v2-card"><small id="trofeusKpiLabel3">Metas alcançadas</small><strong id="trofeusKpi3">0</strong></article>
+            <article class="v2-card"><small id="trofeusKpiLabel4">Pódios mensais</small><strong id="trofeusKpi4">0</strong></article>
         </section>
 
         <section id="trofeusGrid" class="trofeus-grid" aria-live="polite"></section>
@@ -46,7 +46,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
     <script src="js/layout.js?v=20261218-3"></script>
-    <script src="js/trofeus.js?v=20261218-3"></script>
+    <script src="js/trofeus.js?v=20261218-5"></script>
     <script>carregarLayout("trofeus");</script>
 </body>
 </html>
