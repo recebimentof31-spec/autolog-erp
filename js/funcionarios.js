@@ -1212,8 +1212,10 @@ function validarFotoFuncionario(
     }
 
 
+    // A imagem original pode ser maior; antes do envio ela será recortada,
+    // redimensionada e convertida para WEBP de alta qualidade.
     const tamanhoMaximo =
-        2 * 1024 * 1024;
+        10 * 1024 * 1024;
 
 
     if (
@@ -1222,7 +1224,7 @@ function validarFotoFuncionario(
     ) {
 
         definirStatusFoto(
-            "A foto deve ter no máximo 2 MB.",
+            "A foto original deve ter no máximo 10 MB.",
             "erro"
         );
 
@@ -1233,6 +1235,58 @@ function validarFotoFuncionario(
 
     return true;
 
+}
+
+// =====================================================
+// OTIMIZA A FOTO SEM PERDER DEFINIÇÃO NO AVATAR
+// =====================================================
+
+async function prepararFotoFuncionario(arquivo) {
+
+    const imagem = await createImageBitmap(
+        arquivo,
+        { imageOrientation: "from-image" }
+    );
+
+    const ladoOrigem = Math.min(imagem.width, imagem.height);
+    const origemX = Math.max(0, (imagem.width - ladoOrigem) / 2);
+    const origemY = Math.max(0, (imagem.height - ladoOrigem) / 2);
+    const ladoSaida = Math.min(1200, ladoOrigem);
+    const canvas = document.createElement("canvas");
+    canvas.width = ladoSaida;
+    canvas.height = ladoSaida;
+
+    const contexto = canvas.getContext("2d", { alpha: false });
+    contexto.imageSmoothingEnabled = true;
+    contexto.imageSmoothingQuality = "high";
+    contexto.drawImage(
+        imagem,
+        origemX,
+        origemY,
+        ladoOrigem,
+        ladoOrigem,
+        0,
+        0,
+        ladoSaida,
+        ladoSaida
+    );
+    imagem.close();
+
+    const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(
+            resultado => resultado
+                ? resolve(resultado)
+                : reject(new Error("Não foi possível processar a imagem.")),
+            "image/webp",
+            0.92
+        );
+    });
+
+    if (blob.size > 2 * 1024 * 1024) {
+        throw new Error("A foto processada ultrapassou 2 MB.");
+    }
+
+    return new File([blob], "avatar.webp", { type: "image/webp" });
 }
 
 // =====================================================
@@ -2170,7 +2224,7 @@ if (
     btnSelecionarFotoFuncionario
         .addEventListener(
             "click",
-            () => {
+            async () => {
 
                 employeePhotoInput.click();
 
@@ -2207,7 +2261,7 @@ if (
     employeePhotoInput
         .addEventListener(
             "change",
-            () => {
+            async () => {
 
                 const arquivo =
                     employeePhotoInput
@@ -2238,8 +2292,36 @@ if (
                 }
 
 
-                fotoSelecionada =
-                    arquivo;
+                try {
+
+                    definirStatusFoto(
+                        "Otimizando foto em alta qualidade...",
+                        "normal"
+                    );
+
+                    fotoSelecionada =
+                        await prepararFotoFuncionario(
+                            arquivo
+                        );
+
+                }
+
+                catch (erro) {
+
+                    console.error(
+                        "Erro ao otimizar foto:",
+                        erro
+                    );
+
+                    definirStatusFoto(
+                        erro?.message || "Não foi possível processar a foto.",
+                        "erro"
+                    );
+
+                    employeePhotoInput.value = "";
+                    return;
+
+                }
 
 
                 removerAvatarAtual =
@@ -2247,7 +2329,7 @@ if (
 
 
                 mostrarPreviewArquivo(
-                    arquivo
+                    fotoSelecionada
                 );
 
             }
