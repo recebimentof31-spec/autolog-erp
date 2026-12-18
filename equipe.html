@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Inteligente - Equipe</title>
+    <link rel="stylesheet" href="css/v2.css?v=20261218-3">
+</head>
+<body class="app-v2">
+    <aside id="appSidebar" class="v2-sidebar"></aside>
+    <main class="v2-main equipe-page">
+        <header class="v2-page-header equipe-header">
+            <div>
+                <span class="v2-label">NOSSA EQUIPE</span>
+                <h1>Perfis dos colaboradores</h1>
+                <p>Conheça a evolução, produtividade e conquistas da equipe.</p>
+            </div>
+        </header>
+
+        <section class="v2-card equipe-busca-card">
+            <label for="equipeBusca">Pesquisar funcionário</label>
+            <div class="equipe-busca-wrap">
+                <span aria-hidden="true">⌕</span>
+                <input id="equipeBusca" type="search" placeholder="Digite o nome do colaborador" autocomplete="off">
+            </div>
+            <strong id="equipeContagem">Carregando...</strong>
+        </section>
+
+        <div id="equipeAviso" class="feedback-alert" hidden></div>
+        <section id="equipeGrid" class="equipe-grid" aria-live="polite"></section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/layout.js?v=20261218-3"></script>
+    <script src="js/equipe.js?v=20261218-3"></script>
+    <script>carregarLayout("equipe");</script>
+</body>
+</html>

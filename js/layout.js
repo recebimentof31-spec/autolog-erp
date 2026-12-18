@@ -98,6 +98,15 @@ Visão Geral
             </a>
 
             <a
+                href="equipe.html"
+                id="menuEquipe"
+                class="${paginaAtiva === "equipe" ? "active" : ""}"
+            >
+                <span>♟</span>
+                Equipe
+            </a>
+
+            <a
                 href="meu-desempenho.html"
                 id="menuMeuDesempenho"
                 class="${
@@ -108,6 +117,15 @@ Visão Geral
             >
                 <span>▥</span>
                 Meu desempenho
+            </a>
+
+            <a
+                href="trofeus.html"
+                id="menuTrofeus"
+                class="${paginaAtiva === "trofeus" ? "active" : ""}"
+            >
+                <span>♜</span>
+                Sala de Troféus
             </a>
 
             <a

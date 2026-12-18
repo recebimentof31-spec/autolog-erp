@@ -5712,3 +5712,38 @@ body[data-admin="true"] .fechamento-btn-reabrir {
 .meu-desempenho-card{padding:24px}
 @media(max-width:1050px){.meu-desempenho-kpis{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.meu-desempenho-kpis{grid-template-columns:1fr}.meu-desempenho-card{padding:17px}.meu-desempenho-kpis .v2-card{padding:18px}.meu-desempenho-card .produtividade-card-heading{display:grid}.meu-desempenho-page .produtividade-table{min-width:560px}}
+
+/* Equipe e Sala de Troféus */
+.equipe-page,.trofeus-page{max-width:1680px}
+.equipe-busca-card{display:flex;align-items:end;gap:18px;padding:20px;margin-bottom:22px}
+.equipe-busca-card label{display:grid;gap:8px;min-width:360px;color:#9aa7b9;font-size:11px;font-weight:800;text-transform:uppercase}
+.equipe-busca-wrap{position:relative;flex:1;max-width:620px}
+.equipe-busca-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#ff791f;font-size:22px}
+.equipe-busca-wrap input{width:100%;min-height:46px;padding:0 14px 0 45px;border:1px solid #303846;border-radius:10px;background:#0b0f14;color:#f8fafc;font:inherit}
+.equipe-busca-card>strong{margin-left:auto;color:#91a0b4;font-size:13px}
+.equipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.equipe-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:20px;align-items:center}
+.equipe-card-avatar,.trofeus-avatar{display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid #ff791f;border-radius:50%;background:#2a1b12;color:#ff9b55;font-weight:900}
+.equipe-card-avatar{grid-row:span 2;width:68px;height:68px;font-size:19px}
+.equipe-card-avatar img,.trofeus-avatar img{width:100%;height:100%;object-fit:cover}
+.equipe-card-info h2{margin:0 0 5px;font-size:17px}.equipe-card-info p{margin:0;color:#8996a9;font-size:12px}
+.equipe-card-numeros{display:flex;gap:10px;grid-column:1/-1}
+.equipe-card-numeros span{flex:1;padding:10px;border:1px solid #252d38;border-radius:9px;background:#0c1117}
+.equipe-card-numeros small,.equipe-card-numeros strong{display:block}.equipe-card-numeros small{color:#7f8da1;font-size:9px;text-transform:uppercase}.equipe-card-numeros strong{margin-top:3px;color:#fff;font-size:17px}
+.equipe-ver-perfil{grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.equipe-vazio{grid-column:1/-1;padding:45px;text-align:center;color:#8795a9}
+.trofeus-voltar{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:800}
+.trofeus-hero{display:grid;grid-template-columns:auto minmax(220px,.7fr) minmax(300px,1fr);align-items:center;gap:25px;padding:25px;margin-bottom:18px}
+.trofeus-avatar{width:105px;height:105px;font-size:27px}
+.trofeus-identidade h2{margin:6px 0;font-size:28px}.trofeus-identidade p{margin:0;color:#9aa7b9}
+.trofeus-progresso>div:first-child{display:flex;justify-content:space-between;gap:15px;margin-bottom:12px}.trofeus-progresso strong{color:#ff8a32;font-size:19px}.trofeus-progresso span{color:#9aa7b9}
+.trofeus-barra{height:13px;overflow:hidden;border-radius:20px;background:#293240}.trofeus-barra span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ff6b13,#ffae40);transition:width .5s ease}
+.trofeus-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.trofeus-kpis article{padding:18px}.trofeus-kpis small{display:block;color:#8190a5;font-size:10px;font-weight:800;text-transform:uppercase}.trofeus-kpis strong{display:block;margin-top:8px;font-size:26px}
+.trofeus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.trofeu-card{position:relative;overflow:hidden;min-height:285px;padding:22px;text-align:center;transition:transform .2s ease,border-color .2s ease}.trofeu-card.liberado:hover{transform:translateY(-3px)}
+.trofeu-medalha{display:flex;align-items:center;justify-content:center;width:118px;height:118px;margin:0 auto 18px;border:8px double currentColor;border-radius:50%;box-shadow:0 0 32px currentColor;background:rgba(255,255,255,.04)}
+.trofeu-medalha span{font-size:48px;font-weight:900}.trofeu-card h2{margin:0 0 9px;font-size:18px}.trofeu-card p{min-height:38px;margin:0;color:#aab5c4;font-size:13px;line-height:1.45}.trofeu-card small{display:block;margin-top:15px;color:#ff9a52;font-weight:800;text-transform:uppercase;font-size:9px}
+.trofeu-card.bronze{color:#d48a52;border-color:#7d4d2d}.trofeu-card.prata{color:#b8c7d9;border-color:#596675}.trofeu-card.azul{color:#5a9dff;border-color:#24549a}.trofeu-card.ouro{color:#f5bd37;border-color:#886b1d}.trofeu-card.esmeralda{color:#40d6a0;border-color:#187657}
+.trofeu-card h2,.trofeu-card p{color:#f5f7fa}.trofeu-card.bloqueado{color:#4d5662;filter:saturate(.2);opacity:.68}.trofeu-card.bloqueado small{color:#697483}.trofeu-card.bloqueado .trofeu-medalha{box-shadow:none}.trofeu-card.bloqueado h2{color:#8993a1}.trofeu-card.bloqueado p{color:#697483}
+@media(max-width:1200px){.equipe-grid{grid-template-columns:1fr}.trofeus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trofeus-hero{grid-template-columns:auto 1fr}.trofeus-progresso{grid-column:1/-1}.trofeus-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.equipe-busca-card{align-items:stretch;flex-direction:column}.equipe-busca-card label{min-width:0}.equipe-busca-card>strong{margin-left:0}.equipe-card{grid-template-columns:auto minmax(0,1fr)}.equipe-card-numeros{overflow-x:auto}.trofeus-grid,.trofeus-kpis{grid-template-columns:1fr}.trofeus-hero{grid-template-columns:1fr;text-align:center}.trofeus-avatar{margin:auto}.trofeus-progresso{grid-column:auto}.trofeus-header{align-items:flex-start;flex-direction:column}.trofeu-card{min-height:250px}}
