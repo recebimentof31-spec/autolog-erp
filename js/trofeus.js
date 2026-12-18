@@ -6,7 +6,11 @@ async function iniciarTrofeus() {
     if (!usuario) return window.location.replace("index.html");
     let funcionarioId = new URLSearchParams(location.search).get("id");
     if (!funcionarioId) {
-        const { data: perfil } = await supabaseClient.from("perfis_usuario").select("funcionario_id").eq("auth_user_id", usuario.id).maybeSingle();
+        const { data: perfil } = await supabaseClient.from("perfis_usuario").select("funcionario_id,papel").eq("auth_user_id", usuario.id).maybeSingle();
+        const papel = String(perfil?.papel || "").trim().toLowerCase();
+        if (papel === "admin" || papel === "administrador") {
+            return window.location.replace("equipe.html");
+        }
         funcionarioId = perfil?.funcionario_id;
     }
     if (!funcionarioId) return avisoTrofeus("Selecione um colaborador na página Equipe.", true);
