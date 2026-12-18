@@ -104,31 +104,18 @@ async function carregarConfiguracaoDashboard() {
 async function carregarFuncionariosAtivos() {
 
     const {
-        count,
+        data,
         error
     } =
         await supabaseClient
 
-            .from("funcionarios")
-
-            .select(
-                "*",
-                {
-                    count: "exact",
-                    head: true
-                }
-            )
-
-            .eq(
-                "status",
-                "Ativo"
-            );
+            .rpc("listar_equipe_publica");
 
 
     if (error) {
 
         console.error(
-            "Erro ao contar funcionários:",
+            "Erro ao contar colaboradores avaliáveis:",
             error
         );
 
@@ -138,7 +125,7 @@ async function carregarFuncionariosAtivos() {
 
     definirTextoDashboard(
         "kpiFuncionarios",
-        count || 0
+        data?.length || 0
     );
 
 }
