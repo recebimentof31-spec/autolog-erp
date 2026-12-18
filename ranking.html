@@ -207,12 +207,11 @@
             <div>
 
 <h1>
-    Desempenho da Equipe
+    Ranking mensal
 </h1>
 
 <p>
-    Acompanhe a evolução semanal e os resultados
-    mensais dos colaboradores.
+    Consulte a classificação oficial e o pódio mensal dos colaboradores.
 </p>
 
             </div>
@@ -226,11 +225,11 @@
              NAVEGAÇÃO DO RANKING
         ========================================== -->
 
-<section class="relatorio-tabs ranking-tabs ranking-actions-bar">
+<section class="relatorio-tabs ranking-tabs ranking-actions-bar" hidden>
 
     <button
         type="button"
-        class="relatorio-tab ranking-action-btn ranking-tab-btn active"
+        class="relatorio-tab ranking-action-btn ranking-tab-btn"
         id="tabRankingDesempenho"
         data-target="painelRankingDesempenho"
     >
@@ -239,7 +238,7 @@
 
     <button
         type="button"
-        class="relatorio-tab ranking-action-btn ranking-tab-btn"
+        class="relatorio-tab ranking-action-btn ranking-tab-btn active"
         id="tabRankingMensal"
         data-target="painelRankingMensal"
     >
@@ -255,7 +254,8 @@
 
         <div
             id="painelRankingDesempenho"
-            class="relatorio-tab-panel active"
+            class="relatorio-tab-panel"
+            hidden
         >
 
 
@@ -595,7 +595,7 @@
 
         <div
             id="painelRankingMensal"
-            class="relatorio-tab-panel"
+            class="relatorio-tab-panel active"
         >
 
 
@@ -875,7 +875,7 @@
 
     <script src="js/supabase.js"></script>
 
-    <script src="js/layout.js?v=20261218-3"></script>
+    <script src="js/layout.js?v=20261218-4"></script>
 
     <script src="js/ranking.js?v=20260821-2"></script>
 

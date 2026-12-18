@@ -67,7 +67,7 @@ Visão Geral
                 }"
             >
                 <span>♙</span>
-                Funcionários
+                Cadastro de funcionários
             </a>
 
 
@@ -103,7 +103,7 @@ Visão Geral
                 class="${paginaAtiva === "equipe" ? "active" : ""}"
             >
                 <span>♟</span>
-                Equipe
+                Conquistas da equipe
             </a>
 
             <a
@@ -138,7 +138,7 @@ Visão Geral
                 }"
             >
                 <span>◇</span>
-                Liderança e apoio
+                Avaliação de líderes
             </a>
 
 
@@ -656,6 +656,16 @@ function aplicarPermissoesUsuario(
         const item = document.getElementById(id);
         if (item) item.style.display = exibir ? "" : "none";
     };
+
+    // O administrador acompanha a equipe, mas não participa das avaliações
+    // nem possui uma sala pessoal de conquistas.
+    alternarMenu("menuMeuDesempenho", !ehAdmin);
+    alternarMenu("menuTrofeus", !ehAdmin);
+
+    if (ehAdmin && window.paginaAtivaAtual === "meu-desempenho") {
+        window.location.replace("dashboard.html");
+        return;
+    }
 
     // O conferente usa uma área pessoal enxuta. Ranking e feedbacks
     // permanecem disponíveis; cadastros e rotinas administrativas não.
