@@ -45,6 +45,7 @@ function carregarLayout(paginaAtiva = "") {
 
             <a
                 href="dashboard.html"
+                id="menuDashboard"
                 class="${
                     paginaAtiva === "dashboard"
                         ? "active"
@@ -58,6 +59,7 @@ Visão Geral
 
             <a
                 href="funcionarios.html"
+                id="menuFuncionarios"
                 class="${
                     paginaAtiva === "funcionarios"
                         ? "active"
@@ -96,6 +98,19 @@ Visão Geral
             </a>
 
             <a
+                href="meu-desempenho.html"
+                id="menuMeuDesempenho"
+                class="${
+                    paginaAtiva === "meu-desempenho"
+                        ? "active"
+                        : ""
+                }"
+            >
+                <span>▥</span>
+                Meu desempenho
+            </a>
+
+            <a
                 href="avaliacao-lideranca.html"
                 id="menuAvaliacaoLideranca"
                 class="${
@@ -111,6 +126,7 @@ Visão Geral
 
             <a
                 href="ranking.html"
+                id="menuRanking"
                 class="${
                     paginaAtiva === "ranking"
                         ? "active"
@@ -124,6 +140,7 @@ Visão Geral
 
             <a
                 href="relatorios.html"
+                id="menuRelatorios"
                 class="${
                     paginaAtiva === "relatorios"
                         ? "active"
@@ -136,6 +153,7 @@ Visão Geral
 
             <a
                 href="produtividade.html"
+                id="menuProdutividade"
                 class="${
                     paginaAtiva === "produtividade"
                         ? "active"
@@ -148,6 +166,7 @@ Visão Geral
 
             <a
                 href="recebimento.html"
+                id="menuRecebimento"
                 class="${paginaAtiva === "recebimento" ? "active" : ""}"
             >
                 <span>▣</span>
@@ -612,6 +631,28 @@ function aplicarPermissoesUsuario(
     const ehAgendamento =
         papel === "agendamento";
 
+    const ehColaborador =
+        papel === "colaborador";
+
+    const alternarMenu = (id, exibir) => {
+        const item = document.getElementById(id);
+        if (item) item.style.display = exibir ? "" : "none";
+    };
+
+    // O conferente usa uma área pessoal enxuta. Ranking e feedbacks
+    // permanecem disponíveis; cadastros e rotinas administrativas não.
+    if (ehColaborador) {
+        alternarMenu("menuDashboard", false);
+        alternarMenu("menuFuncionarios", false);
+        alternarMenu("menuAvaliacoes", false);
+        alternarMenu("menuAvaliacaoLideranca", false);
+        alternarMenu("menuRelatorios", false);
+        alternarMenu("menuProdutividade", false);
+        alternarMenu("menuRecebimento", false);
+        alternarMenu("menuConfiguracoes", false);
+        alternarMenu("menuMeuDesempenho", true);
+    }
+
 
     // =============================================
     // AVALIAÇÕES
@@ -626,7 +667,7 @@ function aplicarPermissoesUsuario(
     if (menuAvaliacoes) {
 
         menuAvaliacoes.style.display =
-            ehAgendamento
+            ehAgendamento || ehColaborador
                 ? "none"
                 : "";
 
@@ -640,12 +681,12 @@ function aplicarPermissoesUsuario(
     if (botaoNovaAvaliacao) {
 
         botaoNovaAvaliacao.hidden =
-            ehAgendamento;
+            ehAgendamento || ehColaborador;
 
     }
 
     if (
-        ehAgendamento
+        (ehAgendamento || ehColaborador)
         &&
         window.paginaAtivaAtual === "avaliacoes"
     ) {
@@ -655,7 +696,7 @@ function aplicarPermissoesUsuario(
         );
 
         window.location.replace(
-            "dashboard.html"
+            ehColaborador ? "meu-desempenho.html" : "dashboard.html"
         );
 
         return;
@@ -691,7 +732,23 @@ function aplicarPermissoesUsuario(
     }
 
     if (!ehAdmin && window.paginaAtivaAtual === "avaliacao-lideranca") {
-        window.location.replace("dashboard.html");
+        window.location.replace(ehColaborador ? "meu-desempenho.html" : "dashboard.html");
+        return;
+    }
+
+    const paginasBloqueadasColaborador = new Set([
+        "dashboard",
+        "funcionarios",
+        "avaliacoes",
+        "avaliacao-lideranca",
+        "relatorios",
+        "produtividade",
+        "recebimento",
+        "configuracoes"
+    ]);
+
+    if (ehColaborador && paginasBloqueadasColaborador.has(window.paginaAtivaAtual)) {
+        window.location.replace("meu-desempenho.html");
         return;
     }
 
@@ -717,7 +774,8 @@ function aplicarPermissoesUsuario(
         {
             papel,
             ehAdmin,
-            ehAgendamento
+            ehAgendamento,
+            ehColaborador
         }
     );
 

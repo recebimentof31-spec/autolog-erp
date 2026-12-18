@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Inteligente - Meu desempenho</title>
+    <link rel="stylesheet" href="css/v2.css?v=20261218-1">
+</head>
+<body class="app-v2">
+    <aside id="appSidebar" class="v2-sidebar"></aside>
+    <main class="v2-main meu-desempenho-page">
+        <header class="v2-page-header">
+            <div><span class="v2-label">ACOMPANHAMENTO PESSOAL</span><h1>Meu desempenho</h1><p id="meuDesempenhoNome">Carregando seus resultados...</p></div>
+        </header>
+        <div id="meuDesempenhoAviso" class="feedback-alert" hidden></div>
+
+        <section class="meu-desempenho-kpis">
+            <article class="v2-card"><small>Média das avaliações</small><strong id="mdMedia">0,0</strong><p id="mdClassificacao">Sem avaliações</p></article>
+            <article class="v2-card"><small>SKUs registrados</small><strong id="mdSkus">0</strong><p id="mdDiasProdutivos">0 dias registrados</p></article>
+            <article class="v2-card"><small>Bônus acumulados</small><strong id="mdBonus">0</strong><p>Histórico disponível</p></article>
+            <article class="v2-card"><small>Itens conferidos</small><strong id="mdItens">0</strong><p>Histórico disponível</p></article>
+        </section>
+
+        <section class="meu-desempenho-grid">
+            <article class="v2-card meu-desempenho-card">
+                <div class="produtividade-card-heading"><div><span class="v2-label">AVALIAÇÕES</span><h2>Minha evolução semanal</h2><p>Notas registradas pelos responsáveis.</p></div><span id="mdAvaliacoesContagem" class="produtividade-count">0 avaliações</span></div>
+                <div class="produtividade-table-wrap"><table class="produtividade-table"><thead><tr><th>Período</th><th>Semana</th><th>Nota</th><th>Resultado</th></tr></thead><tbody id="mdAvaliacoes"><tr><td colspan="4" class="produtividade-empty">Carregando...</td></tr></tbody></table></div>
+            </article>
+
+            <article class="v2-card meu-desempenho-card">
+                <div class="produtividade-card-heading"><div><span class="v2-label">PRODUTIVIDADE</span><h2>Meus lançamentos</h2><p>SKUs, bônus e itens registrados diariamente.</p></div><span id="mdProdutividadeContagem" class="produtividade-count">0 lançamentos</span></div>
+                <div class="produtividade-table-wrap"><table class="produtividade-table"><thead><tr><th>Data</th><th>SKUs</th><th>Bônus</th><th>Itens</th></tr></thead><tbody id="mdProdutividade"><tr><td colspan="4" class="produtividade-empty">Carregando...</td></tr></tbody></table></div>
+            </article>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/layout.js?v=20261218-1"></script>
+    <script src="js/meu-desempenho.js?v=20261218-1"></script>
+    <script>carregarLayout("meu-desempenho");</script>
+</body>
+</html>
