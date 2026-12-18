@@ -10,6 +10,7 @@ No Supabase, abra **SQL Editor**, copie somente o conteúdo do arquivo
 `supabase/equipe_trofeus.sql` e execute com **Run**.
 
 O SQL não altera avaliações nem lançamentos existentes. Ele cria consultas públicas seguras para usuários autenticados, sem expor observações, feedbacks ou dados de login.
+Perfis com papel de administrador não aparecem na Equipe nem possuem Sala de Troféus.
 
 ## 3. Publicar
 

@@ -46,6 +46,13 @@ begin
     case when lower(trim(coalesce(f.cargo,'')))='agendamento' then (select count(*) from public.posicoes_nf_matriz) else 0 end::bigint as total_posicoes
   from public.funcionarios f
   where lower(trim(coalesce(f.status,'')))='ativo'
+    and not exists (
+      select 1
+      from public.perfis_usuario pu
+      where pu.funcionario_id=f.id
+        and lower(trim(coalesce(pu.papel,''))) in ('admin','administrador')
+        and pu.ativo is true
+    )
   order by f.nome;
 end; $$;
 
@@ -89,7 +96,15 @@ begin
     )
   ) into resultado
   from public.funcionarios f
-  where f.id=p_funcionario_id and lower(trim(coalesce(f.status,'')))='ativo';
+  where f.id=p_funcionario_id
+    and lower(trim(coalesce(f.status,'')))='ativo'
+    and not exists (
+      select 1
+      from public.perfis_usuario pu
+      where pu.funcionario_id=f.id
+        and lower(trim(coalesce(pu.papel,''))) in ('admin','administrador')
+        and pu.ativo is true
+    );
   return resultado;
 end; $$;
 
