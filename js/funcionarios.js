@@ -1329,6 +1329,55 @@ async function enviarFotoFuncionario(
 }
 
 // =====================================================
+// SINCRONIZA O CADASTRO PROFISSIONAL COM O LOGIN
+// =====================================================
+
+async function sincronizarPerfilVinculado(funcionario) {
+
+    if (!funcionario?.id) {
+        return;
+    }
+
+    const atualizacao = {
+        nome_exibicao: funcionario.nome,
+        avatar_url: funcionario.avatar_url || null,
+        updated_at: new Date().toISOString()
+    };
+
+    const {
+        data,
+        error
+    } = await supabaseClient
+        .from("perfis_usuario")
+        .update(atualizacao)
+        .eq("funcionario_id", funcionario.id)
+        .select("id, auth_user_id, funcionario_id, nome_exibicao, papel, ativo, avatar_url")
+        .maybeSingle();
+
+    // Funcionários ainda sem conta vinculada não possuem linha em perfis_usuario.
+    if (error) {
+        console.warn("Funcionário salvo, mas o perfil vinculado não pôde ser sincronizado:", error);
+        return;
+    }
+
+    if (!data) {
+        return;
+    }
+
+    if (
+        String(perfilUsuarioAtual?.funcionario_id || "") ===
+        String(funcionario.id)
+    ) {
+        perfilUsuarioAtual = data;
+        window.perfilUsuarioAtual = data;
+
+        if (typeof aplicarPerfilSidebar === "function") {
+            aplicarPerfilSidebar(data);
+        }
+    }
+}
+
+// =====================================================
 // REMOVER FOTO DO STORAGE
 // =====================================================
 
@@ -1666,6 +1715,12 @@ form.addEventListener(
                     data;
 
             }
+
+
+            // Mantém nome e foto iguais no Meu Perfil quando há login vinculado.
+            await sincronizarPerfilVinculado(
+                funcionarioSalvo
+            );
 
 
             definirStatusFoto(
